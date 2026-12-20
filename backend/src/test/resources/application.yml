@@ -26,7 +26,8 @@ app:
     allowed-origins: http://localhost:5173
   file-storage-path: ./target/test-uploads
   upload:
-    max-size-bytes: 10485760
+    # small limit on purpose: the "file too large" test uploads a 3 KB file
+    max-size-bytes: 2048
     allowed-extensions: pdf,doc,docx,xls,xlsx,ppt,pptx,txt,md,zip,png,jpg,jpeg
 
 springdoc:

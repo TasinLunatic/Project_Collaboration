@@ -55,3 +55,23 @@ export function formatBytes(bytes) {
   if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`
 }
+
+/** Mirrors the backend whitelist (backend remains the source of truth). */
+export const ALLOWED_DOCUMENT_EXTENSIONS = [
+  'pdf',
+  'doc',
+  'docx',
+  'xls',
+  'xlsx',
+  'ppt',
+  'pptx',
+  'txt',
+  'md',
+  'zip',
+  'png',
+  'jpg',
+  'jpeg'
+]
+
+/** Mirrors app.upload.max-size-bytes (default 10 MB). */
+export const MAX_UPLOAD_SIZE_BYTES = 10 * 1024 * 1024

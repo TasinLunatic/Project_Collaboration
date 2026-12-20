@@ -60,16 +60,19 @@ Last updated: 2026-12-20
 - [✓] Frontend production build passes (`vite build`, vendor chunks split)
 
 ## Day 7 — Documents, Feedback, Analytics
-- [ ] Document upload (multipart, validation) + list + detail + download + delete
-- [ ] Advisor feedback UI (post on advised projects, view history)
+- [✓] Document upload (multipart, validation) + list + detail + download + delete (backend + UI)
+- [✓] Advisor feedback UI (post on advised projects, view thread)
 - [✓] Statistics endpoints (project + dashboard)
 - [✓] Analytics page: ECharts doughnut/bar/completion, real data
 - [✓] Analytics tests — pass (completion rate, distribution, workload, empty, scoping)
-- [ ] Document/feedback tests — pass
+- [✓] Document/feedback tests — 88/88 backend green (2026-12-20)
+- [✓] Physical file cleanup verified (document delete + project delete)
 
 ## Day 8 — MySQL verification & peer testing prep
-- [ ] Run `schema.sql` + `sample_data.sql` on real MySQL 8
-- [ ] End-to-end manual verification of all three roles against MySQL
+- [✓] Run `schema.sql` + `sample_data.sql` on real MySQL 8 (2026-12-20, server 8.0.46)
+- [✓] End-to-end verification of all three roles against MySQL — 12/12 smoke checks passed
+      (401/403/404 matrix, per-project roles, overdue flag on real data, member restrictions,
+      advisor restrictions, full document upload/download/feedback/delete flow, CORS)
 - [ ] Peer-testing bug report template (`docs/testing/BUG_REPORT_TEMPLATE.md`)
 
 ## Day 9 — Bug fixing & final verification

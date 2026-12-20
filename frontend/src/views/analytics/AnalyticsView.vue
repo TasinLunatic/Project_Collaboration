@@ -9,11 +9,22 @@ import StatCard from '@/components/common/StatCard.vue'
 import OverdueBadge from '@/components/common/OverdueBadge.vue'
 import { errorMessage } from '@/services/http'
 
+const props = defineProps({
+  /**
+   * When provided (e.g. the project's Analytics tab), the selector is hidden
+   * and this project is used directly. When null, the page shows the global
+   * selector (route /analytics).
+   */
+  projectId: { type: [String, Number], default: null }
+})
+
 const projects = ref([])
-const selectedProjectId = ref(null)
+const selectedProjectId = ref(props.projectId ? Number(props.projectId) : null)
 const statistics = ref(null)
 const loading = ref(true)
 const error = ref('')
+
+const lockedToProject = computed(() => props.projectId != null)
 
 const selectedProject = computed(() =>
   projects.value.find((p) => p.id === selectedProjectId.value)
@@ -55,8 +66,12 @@ async function loadStatistics() {
 watch(selectedProjectId, loadStatistics)
 
 onMounted(async () => {
-  await loadProjects()
-  await loadStatistics()
+  if (lockedToProject.value) {
+    await loadStatistics()
+  } else {
+    await loadProjects()
+    await loadStatistics()
+  }
 })
 </script>
 
@@ -68,6 +83,7 @@ onMounted(async () => {
         <p class="page-subtitle">Live progress statistics from the backend</p>
       </div>
       <el-select
+        v-if="!lockedToProject"
         v-model="selectedProjectId"
         placeholder="Select a project"
         style="width: 280px"
@@ -83,7 +99,7 @@ onMounted(async () => {
       </EmptyState>
     </div>
 
-    <template v-else-if="projects.length === 0 && !loading">
+    <template v-else-if="!lockedToProject && projects.length === 0 && !loading">
       <div class="page-card">
         <EmptyState
           title="No projects yet"

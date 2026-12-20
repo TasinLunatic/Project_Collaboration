@@ -36,6 +36,7 @@ const breadcrumbs = computed(() => {
     'project-new': ['My Projects', 'New Project'],
     'project-edit': ['My Projects', 'Edit Project'],
     'project-detail': ['My Projects', 'Project'],
+    'document-detail': ['My Projects', 'Documents'],
     analytics: ['Analytics'],
     profile: ['Profile']
   }

@@ -61,6 +61,12 @@ const routes = [
         meta: { title: 'Analytics' }
       },
       {
+        path: 'documents/:id',
+        name: 'document-detail',
+        component: () => import('@/views/documents/DocumentDetailView.vue'),
+        meta: { title: 'Document' }
+      },
+      {
         path: 'profile',
         name: 'profile',
         component: () => import('@/views/profile/ProfileView.vue'),

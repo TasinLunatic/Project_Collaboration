@@ -6,6 +6,8 @@ import { useAuthStore } from '@/stores/auth'
 import projectService from '@/services/project.service'
 import KanbanBoard from '@/components/kanban/KanbanBoard.vue'
 import TeamPanel from '@/components/projects/TeamPanel.vue'
+import DocumentCenterPanel from '@/components/documents/DocumentCenterPanel.vue'
+import AnalyticsView from '@/views/analytics/AnalyticsView.vue'
 import ProjectStatusBadge from '@/components/common/ProjectStatusBadge.vue'
 import RoleBadge from '@/components/common/RoleBadge.vue'
 import EmptyState from '@/components/common/EmptyState.vue'
@@ -158,6 +160,14 @@ onMounted(load)
 
           <el-tab-pane label="Team" name="team">
             <TeamPanel :project="project" :my-user-id="auth.userId" @changed="load" />
+          </el-tab-pane>
+
+          <el-tab-pane label="Documents" name="documents">
+            <DocumentCenterPanel :project="project" />
+          </el-tab-pane>
+
+          <el-tab-pane label="Analytics" name="analytics">
+            <AnalyticsView :project-id="project.id" />
           </el-tab-pane>
         </el-tabs>
       </template>
