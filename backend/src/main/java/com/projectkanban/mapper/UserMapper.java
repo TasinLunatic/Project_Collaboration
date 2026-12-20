@@ -20,7 +20,9 @@ public final class UserMapper {
 
     public static UserProfileDto toProfile(User user) {
         return new UserProfileDto(user.getId(), user.getUsername(), user.getFullName(),
-                user.getEmail(), user.getCreatedAt());
+                user.getEmail(), user.getPhone(), user.getJobTitle(), user.getDepartment(),
+                user.getLocation(), user.getBio(), user.getGithubUrl(), user.getLinkedinUrl(),
+                user.getCreatedAt());
     }
 
     public static UserSearchDto toSearch(User user) {

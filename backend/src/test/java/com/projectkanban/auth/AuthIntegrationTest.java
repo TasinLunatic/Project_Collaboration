@@ -18,6 +18,7 @@ import java.util.Map;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.hasSize;
+import static org.hamcrest.Matchers.nullValue;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
@@ -297,6 +298,79 @@ class AuthIntegrationTest {
                                 "email", "prof.owner@example.com"))))
                 .andExpect(status().isConflict())
                 .andExpect(jsonPath("$.message", containsString("already in use")));
+    }
+
+    @Test
+    void updateProfile_savesExtendedFields_andNormalizesBlanks() throws Exception {
+        String token = register("prof_extended", "prof.extended@example.com");
+
+        mockMvc.perform(put("/api/v1/users/me")
+                        .header("Authorization", "Bearer " + token)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json(Map.of(
+                                "fullName", "Extended User",
+                                "email", "prof.extended@example.com",
+                                "phone", "+880 1712-345678",
+                                "jobTitle", "Student / Frontend Developer",
+                                "department", "Computer Science",
+                                "location", "Dhaka, Bangladesh",
+                                "bio", "Building collaborative tools for course projects.",
+                                "githubUrl", "https://github.com/extended-user",
+                                "linkedinUrl", "https://linkedin.com/in/extended-user"))))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.jobTitle").value("Student / Frontend Developer"))
+                .andExpect(jsonPath("$.department").value("Computer Science"))
+                .andExpect(jsonPath("$.githubUrl").value("https://github.com/extended-user"));
+
+        // persisted — a fresh GET returns the same data
+        mockMvc.perform(get("/api/v1/users/me")
+                        .header("Authorization", "Bearer " + token))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.bio").value("Building collaborative tools for course projects."))
+                .andExpect(jsonPath("$.phone").value("+880 1712-345678"));
+
+        // blank optional values normalize to null (not stored as empty strings)
+        mockMvc.perform(put("/api/v1/users/me")
+                        .header("Authorization", "Bearer " + token)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json(Map.of(
+                                "fullName", "Extended User",
+                                "email", "prof.extended@example.com",
+                                "phone", "",
+                                "jobTitle", "",
+                                "department", "",
+                                "location", "",
+                                "bio", "   ",
+                                "githubUrl", "",
+                                "linkedinUrl", ""))))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.phone").value(nullValue()))
+                .andExpect(jsonPath("$.bio").value(nullValue()));
+    }
+
+    @Test
+    void updateProfile_rejectsInvalidUrlOrPhone() throws Exception {
+        String token = register("prof_badurl", "prof.badurl@example.com");
+
+        mockMvc.perform(put("/api/v1/users/me")
+                        .header("Authorization", "Bearer " + token)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json(Map.of(
+                                "fullName", "Test User",
+                                "email", "prof.badurl@example.com",
+                                "githubUrl", "not-a-url"))))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.fieldErrors.githubUrl").exists());
+
+        mockMvc.perform(put("/api/v1/users/me")
+                        .header("Authorization", "Bearer " + token)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json(Map.of(
+                                "fullName", "Test User",
+                                "email", "prof.badurl@example.com",
+                                "phone", "abc"))))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.fieldErrors.phone").exists());
     }
 
     // ------------------------------------------------------------------

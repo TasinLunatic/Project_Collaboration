@@ -1,23 +1,32 @@
 <script setup>
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import * as echarts from 'echarts'
-import { TASK_STATUS_CHART_COLORS } from '@/utils/constants'
+import { TASK_STATUS_CHART_COLORS, CHART_THEME } from '@/utils/constants'
+import { useTheme } from '@/composables/useTheme'
 
 /**
  * Stacked horizontal bars: workload per team member, split by task state.
- * 2px white gaps between segments; legend + tooltip carry the state names;
- * the Analytics view also renders a companion table (never color alone).
+ * 2px surface-colored gaps between segments; legend + tooltip carry the
+ * state names; the Analytics view also renders a companion table
+ * (never color alone). Chrome adapts to the selected theme.
  */
 const props = defineProps({
   workload: { type: Array, default: () => [] }
 })
 
+const { isDark } = useTheme()
+
 const chartEl = ref(null)
 let chart = null
 let resizeObserver = null
 
+function theme() {
+  return CHART_THEME[isDark.value ? 'dark' : 'light']
+}
+
 function render() {
   if (!chart) return
+  const t = theme()
   const rows = (props.workload || []).map((w) => ({
     name: w.fullName,
     completed: w.completed,
@@ -31,6 +40,9 @@ function render() {
       tooltip: {
         trigger: 'axis',
         axisPointer: { type: 'shadow' },
+        backgroundColor: t.tooltipBg,
+        borderColor: t.tooltipBorder,
+        textStyle: { color: t.ink },
         formatter: (params) => {
           const member = params[0]?.name || ''
           const parts = params
@@ -45,20 +57,20 @@ function render() {
         icon: 'roundRect',
         itemWidth: 12,
         itemHeight: 9,
-        textStyle: { color: '#475569', fontSize: 12 }
+        textStyle: { color: t.inkSecondary, fontSize: 12 }
       },
       grid: { left: 8, right: 30, top: 34, bottom: 8, containLabel: true },
       xAxis: {
         type: 'value',
         minInterval: 1,
-        axisLabel: { color: '#64748b' },
-        splitLine: { lineStyle: { color: '#e7e7e7' } }
+        axisLabel: { color: t.inkSecondary },
+        splitLine: { lineStyle: { color: t.grid } }
       },
       yAxis: {
         type: 'category',
         data: rows.map((r) => r.name),
-        axisLabel: { color: '#334155' },
-        axisLine: { lineStyle: { color: '#c2c2c2' } },
+        axisLabel: { color: t.ink },
+        axisLine: { lineStyle: { color: t.axis } },
         axisTick: { show: false }
       },
       series: [
@@ -67,28 +79,28 @@ function render() {
           type: 'bar',
           stack: 'workload',
           barWidth: 18,
-          itemStyle: { color: TASK_STATUS_CHART_COLORS.COMPLETED, borderColor: '#ffffff', borderWidth: 2 },
+          itemStyle: { color: TASK_STATUS_CHART_COLORS.COMPLETED, borderColor: t.segmentGap, borderWidth: 2 },
           data: rows.map((r) => r.completed)
         },
         {
           name: 'In Progress',
           type: 'bar',
           stack: 'workload',
-          itemStyle: { color: TASK_STATUS_CHART_COLORS.IN_PROGRESS, borderColor: '#ffffff', borderWidth: 2 },
+          itemStyle: { color: TASK_STATUS_CHART_COLORS.IN_PROGRESS, borderColor: t.segmentGap, borderWidth: 2 },
           data: rows.map((r) => r.inProgress)
         },
         {
           name: 'To Do',
           type: 'bar',
           stack: 'workload',
-          itemStyle: { color: TASK_STATUS_CHART_COLORS.TODO, borderColor: '#ffffff', borderWidth: 2 },
+          itemStyle: { color: TASK_STATUS_CHART_COLORS.TODO, borderColor: t.segmentGap, borderWidth: 2 },
           data: rows.map((r) => r.todo)
         },
         {
           name: 'Overdue',
           type: 'bar',
           stack: 'workload',
-          itemStyle: { color: TASK_STATUS_CHART_COLORS.OVERDUE, borderColor: '#ffffff', borderWidth: 2 },
+          itemStyle: { color: TASK_STATUS_CHART_COLORS.OVERDUE, borderColor: t.segmentGap, borderWidth: 2 },
           data: rows.map((r) => r.overdue)
         }
       ]
@@ -105,6 +117,7 @@ onMounted(() => {
 })
 
 watch(() => props.workload, render, { deep: true })
+watch(isDark, render)
 
 onBeforeUnmount(() => {
   resizeObserver?.disconnect()

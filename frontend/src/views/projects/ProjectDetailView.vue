@@ -262,8 +262,8 @@ onMounted(load)
   margin-bottom: 2px;
 }
 .avatar {
-  background: #dbe7fc;
-  color: #1d4fd6;
+  background: var(--avatar-bg);
+  color: var(--avatar-text);
   font-size: 12px;
 }
 

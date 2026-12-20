@@ -38,6 +38,28 @@ public class User {
     @Column(nullable = false, length = 120)
     private String email;
 
+    // ---- extended profile fields (Change Request 1) ----
+    @Column(length = 30)
+    private String phone;
+
+    @Column(name = "job_title", length = 100)
+    private String jobTitle;
+
+    @Column(length = 100)
+    private String department;
+
+    @Column(length = 100)
+    private String location;
+
+    @Column(columnDefinition = "TEXT")
+    private String bio;
+
+    @Column(name = "github_url", length = 255)
+    private String githubUrl;
+
+    @Column(name = "linkedin_url", length = 255)
+    private String linkedinUrl;
+
     /** BCrypt hash only — plaintext passwords are never stored. */
     @Column(name = "password_hash", nullable = false, length = 100)
     private String passwordHash;

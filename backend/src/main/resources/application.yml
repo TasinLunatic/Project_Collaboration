@@ -35,7 +35,7 @@ app:
     secret: ${JWT_SECRET:}
     expiration-ms: ${JWT_EXPIRATION_MS:86400000}
   cors:
-    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173}
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:3001}
   file-storage-path: ${FILE_STORAGE_PATH:./uploads}
   upload:
     max-size-bytes: ${UPLOAD_MAX_SIZE_BYTES:10485760}

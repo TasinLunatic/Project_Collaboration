@@ -8,5 +8,12 @@ public record UserProfileDto(
         String username,
         String fullName,
         String email,
+        String phone,
+        String jobTitle,
+        String department,
+        String location,
+        String bio,
+        String githubUrl,
+        String linkedinUrl,
         LocalDateTime createdAt) {
 }

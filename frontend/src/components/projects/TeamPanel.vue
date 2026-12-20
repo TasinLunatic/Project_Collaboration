@@ -213,8 +213,8 @@ async function removeMember(member) {
   gap: 10px;
 }
 .avatar {
-  background: #dbe7fc;
-  color: #1d4fd6;
+  background: var(--avatar-bg);
+  color: var(--avatar-text);
   font-size: 12px;
   flex-shrink: 0;
 }

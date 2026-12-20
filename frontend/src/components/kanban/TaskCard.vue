@@ -46,8 +46,8 @@ const emit = defineEmits(['open'])
 }
 .avatar {
   font-size: 11px;
-  background: #dbe7fc;
-  color: #1d4fd6;
+  background: var(--avatar-bg);
+  color: var(--avatar-text);
   flex-shrink: 0;
 }
 .task-meta span {

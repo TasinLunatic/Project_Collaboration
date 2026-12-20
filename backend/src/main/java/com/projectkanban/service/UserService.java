@@ -48,8 +48,24 @@ public class UserService {
 
         user.setFullName(request.fullName().trim());
         user.setEmail(request.email().trim().toLowerCase());
+        // Extended profile fields: blank values normalize to null.
+        user.setPhone(normalize(request.phone()));
+        user.setJobTitle(normalize(request.jobTitle()));
+        user.setDepartment(normalize(request.department()));
+        user.setLocation(normalize(request.location()));
+        user.setBio(normalize(request.bio()));
+        user.setGithubUrl(normalize(request.githubUrl()));
+        user.setLinkedinUrl(normalize(request.linkedinUrl()));
         userRepository.save(user);
         return UserMapper.toProfile(user);
+    }
+
+    private String normalize(String value) {
+        if (value == null) {
+            return null;
+        }
+        String trimmed = value.trim();
+        return trimmed.isEmpty() ? null : trimmed;
     }
 
     @Transactional

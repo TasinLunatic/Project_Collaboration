@@ -4,10 +4,12 @@ import { useRoute, useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import { useAuthStore } from '@/stores/auth'
 import authService from '@/services/auth.service'
+import { useTheme } from '@/composables/useTheme'
 
 const route = useRoute()
 const router = useRouter()
 const auth = useAuthStore()
+const { isDark, toggleTheme } = useTheme()
 
 const isMobile = ref(window.innerWidth < 900)
 const drawerOpen = ref(false)
@@ -112,6 +114,16 @@ async function handleCommand(command) {
         </el-breadcrumb>
 
         <div class="header-spacer"></div>
+
+        <el-tooltip :content="isDark ? 'Switch to light mode' : 'Switch to dark mode'" placement="bottom">
+          <el-button
+            text
+            circle
+            :icon="isDark ? 'Sunny' : 'Moon'"
+            aria-label="Toggle theme"
+            @click="toggleTheme"
+          />
+        </el-tooltip>
 
         <el-dropdown trigger="click" @command="handleCommand">
           <div class="user-chip">

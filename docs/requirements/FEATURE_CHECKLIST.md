@@ -75,6 +75,15 @@ Last updated: 2026-12-20
       advisor restrictions, full document upload/download/feedback/delete flow, CORS)
 - [ ] Peer-testing bug report template (`docs/testing/BUG_REPORT_TEMPLATE.md`)
 
+## Change Request 1 (2026-12-20) — theme, profile, port
+- [✓] Futuristic design system (glass surfaces, gradient accents, glows, slim scrollbars)
+- [✓] Dark mode + light mode toggle (persisted, OS-preference fallback, Element Plus dark vars)
+- [✓] Theme-aware charts (chrome adapts; status fills constant by design)
+- [✓] Extended profile: +7 DB columns, migration for live DB, API + validation + tests
+- [✓] Profile page rebuilt (identity card, details form, security card, contact links)
+- [✓] Frontend port moved to http://localhost:3001 (+ CORS verified)
+- [✓] Impact analysis documented in docs/requirements/CHANGE_REQUEST.md
+
 ## Day 9 — Bug fixing & final verification
 - [ ] Fix any issues found during verification/peer testing
 - [ ] Full regression: backend tests + frontend tests

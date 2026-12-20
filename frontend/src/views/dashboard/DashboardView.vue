@@ -168,7 +168,7 @@ onMounted(load)
   border-radius: 8px;
 }
 .project-row:hover {
-  background: #f8fafc;
+  background: var(--app-hover);
 }
 .project-row-top,
 .project-row-bottom {

@@ -75,3 +75,28 @@ export const ALLOWED_DOCUMENT_EXTENSIONS = [
 
 /** Mirrors app.upload.max-size-bytes (default 10 MB). */
 export const MAX_UPLOAD_SIZE_BYTES = 10 * 1024 * 1024
+
+/**
+ * Chart chrome per theme (status FILL colors stay constant — they carry the
+ * task state and always ship with labels; the INK/grid adapts to the surface).
+ */
+export const CHART_THEME = {
+  light: {
+    ink: '#1e293b',
+    inkSecondary: '#64748b',
+    grid: '#e7e7e7',
+    axis: '#c2c2c2',
+    segmentGap: '#ffffff',
+    tooltipBg: '#ffffff',
+    tooltipBorder: '#e2e8f0'
+  },
+  dark: {
+    ink: '#e5e9f5',
+    inkSecondary: '#8b93ab',
+    grid: '#26304a',
+    axis: '#3b4666',
+    segmentGap: '#151c30',
+    tooltipBg: '#1a2237',
+    tooltipBorder: '#2c3652'
+  }
+}

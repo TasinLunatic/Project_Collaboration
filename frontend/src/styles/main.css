@@ -1,17 +1,33 @@
 /* ============================================================
-   Design tokens — light SaaS theme (see docs/design/DESIGN.md §8)
+   Design system — "Neo" theme (Change Request 1)
+   Light & dark mode via CSS custom properties + html.dark.
+   Futuristic touches: glass surfaces, gradient accents, soft
+   glows — kept restrained so the UI stays professional.
    ============================================================ */
+
+/* ---------- light mode tokens ---------- */
 :root {
-  --app-bg: #f6f8fb;
+  --app-bg: #f6f8fc;
   --app-surface: #ffffff;
   --app-text: #1e293b;
   --app-text-secondary: #64748b;
   --app-border: #e2e8f0;
   --app-primary: #2563eb;
-  --app-radius: 10px;
-  --app-shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 4px 16px rgba(15, 23, 42, 0.06);
+  --app-hover: #f1f5f9;
+  --app-radius: 14px;
+  --app-shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 6px 20px rgba(15, 23, 42, 0.07);
+  --glow-primary: rgba(79, 109, 245, 0.35);
+  --kanban-column-bg: #eef1f6;
+  --avatar-bg: #dbe7fc;
+  --avatar-text: #1d4fd6;
+  --chart-ink: #1e293b;
+  --chart-ink-secondary: #64748b;
+  --chart-grid: #e7e7e7;
+  --chart-axis: #c2c2c2;
+  --chart-segment-gap: #ffffff;
+  --glass: color-mix(in srgb, var(--app-surface) 86%, transparent);
 
-  /* Element Plus primary palette overrides (indigo-blue) */
+  /* Element Plus primary palette (indigo-blue) */
   --el-color-primary: #2563eb;
   --el-color-primary-light-3: #6194f2;
   --el-color-primary-light-5: #8ab0f5;
@@ -20,10 +36,43 @@
   --el-color-primary-light-9: #dbe7fc;
   --el-color-primary-dark-2: #1d4fd6;
 
-  --el-border-radius-base: 8px;
+  --el-border-radius-base: 10px;
   --el-font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
+/* ---------- dark mode tokens (selected, not an automatic flip) ---------- */
+html.dark {
+  color-scheme: dark;
+
+  --app-bg: #0b1020;
+  --app-surface: #151c30;
+  --app-text: #e5e9f5;
+  --app-text-secondary: #8b93ab;
+  --app-border: #26304a;
+  --app-primary: #4f7df9;
+  --app-hover: rgba(148, 163, 184, 0.08);
+  --app-shadow: 0 2px 6px rgba(0, 0, 0, 0.35), 0 12px 32px rgba(0, 0, 0, 0.4);
+  --glow-primary: rgba(79, 125, 249, 0.4);
+  --kanban-column-bg: #101729;
+  --avatar-bg: rgba(99, 102, 241, 0.28);
+  --avatar-text: #a5b4fc;
+  --chart-ink: #e5e9f5;
+  --chart-ink-secondary: #8b93ab;
+  --chart-grid: #26304a;
+  --chart-axis: #3b4666;
+  --chart-segment-gap: #151c30;
+  --glass: color-mix(in srgb, var(--app-surface) 82%, transparent);
+
+  --el-color-primary: #4f7df9;
+  --el-color-primary-light-3: #6e95fa;
+  --el-color-primary-light-5: #8dacfb;
+  --el-color-primary-light-7: #adc3fc;
+  --el-color-primary-light-8: #c1d1fd;
+  --el-color-primary-light-9: #d6e0fd;
+  --el-color-primary-dark-2: #3f6bd9;
+}
+
+/* ---------- base ---------- */
 * {
   box-sizing: border-box;
 }
@@ -40,6 +89,23 @@ body {
   color: var(--app-text);
   font-family: var(--el-font-family);
   -webkit-font-smoothing: antialiased;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* slim futuristic scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--app-border);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--app-text-secondary);
 }
 
 /* ---------- shared primitives ---------- */
@@ -49,11 +115,13 @@ body {
   border-radius: var(--app-radius);
   box-shadow: var(--app-shadow);
   padding: 20px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.25s ease;
 }
 
 .page-title {
   font-size: 20px;
-  font-weight: 600;
+  font-weight: 700;
+  letter-spacing: -0.01em;
   margin: 0;
 }
 
@@ -69,6 +137,22 @@ body {
 
 .mono {
   font-variant-numeric: tabular-nums;
+}
+
+/* gradient glow on primary buttons */
+.el-button--primary {
+  background: linear-gradient(135deg, #4f6df5, #7c5cf6) !important;
+  border: none !important;
+  box-shadow: 0 4px 16px var(--glow-primary);
+}
+.el-button--primary:hover {
+  box-shadow: 0 6px 22px var(--glow-primary);
+}
+
+/* stat cards get a hover lift */
+.stat-card:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--app-primary) 40%, var(--app-border));
 }
 
 /* ---------- badges (status colors always ship WITH a text label) ---------- */
@@ -89,6 +173,11 @@ body {
   color: #b91c1c;
 }
 
+html.dark .overdue-badge {
+  background: rgba(220, 60, 61, 0.2);
+  color: #f5a3a4;
+}
+
 /* ---------- kanban board ---------- */
 .kanban-board {
   display: flex;
@@ -99,14 +188,15 @@ body {
 }
 
 .kanban-column {
-  background: #eef1f6;
-  border-radius: 12px;
+  background: var(--kanban-column-bg);
+  border-radius: 16px;
   min-width: 280px;
   width: 280px;
   max-height: calc(100vh - 280px);
   display: flex;
   flex-direction: column;
   padding: 12px;
+  transition: background-color 0.25s ease;
 }
 
 .kanban-column-header {
@@ -132,6 +222,7 @@ body {
   border-radius: 50%;
   display: inline-block;
   margin-right: 8px;
+  box-shadow: 0 0 8px currentColor;
 }
 
 .column-todo .dot {
@@ -149,20 +240,22 @@ body {
 .task-ghost {
   opacity: 0.5;
   border: 1px dashed var(--app-primary);
-  border-radius: 10px;
+  border-radius: 12px;
 }
 
 .task-card {
-  background: #ffffff;
+  background: var(--app-surface);
   border: 1px solid var(--app-border);
-  border-radius: 10px;
+  border-radius: 12px;
   padding: 12px;
   cursor: pointer;
-  transition: box-shadow 0.15s ease, transform 0.15s ease;
+  transition: box-shadow 0.15s ease, transform 0.15s ease, border-color 0.15s ease,
+    background-color 0.25s ease;
 }
 
 .task-card:hover {
-  box-shadow: var(--app-shadow);
+  box-shadow: 0 6px 18px var(--glow-primary);
+  border-color: color-mix(in srgb, var(--app-primary) 45%, var(--app-border));
   transform: translateY(-1px);
 }
 
@@ -192,7 +285,9 @@ body {
 }
 
 .app-aside {
-  background: var(--app-surface);
+  background: var(--glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   border-right: 1px solid var(--app-border);
   display: flex;
   flex-direction: column;
@@ -205,14 +300,16 @@ body {
   padding: 18px 20px;
   font-weight: 700;
   font-size: 16px;
+  letter-spacing: -0.01em;
   color: var(--app-text);
 }
 
 .app-logo .logo-mark {
-  width: 30px;
-  height: 30px;
-  border-radius: 8px;
-  background: var(--app-primary);
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #4f6df5, #8b5cf6);
+  box-shadow: 0 0 18px var(--glow-primary);
   color: #fff;
   display: inline-flex;
   align-items: center;
@@ -222,10 +319,13 @@ body {
 .app-menu {
   border-right: none;
   flex: 1;
+  background: transparent;
 }
 
 .app-header {
-  background: var(--app-surface);
+  background: var(--glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--app-border);
   display: flex;
   align-items: center;
@@ -248,11 +348,12 @@ body {
   gap: 8px;
   cursor: pointer;
   padding: 4px 8px;
-  border-radius: 8px;
+  border-radius: 10px;
+  transition: background-color 0.15s ease;
 }
 
 .user-chip:hover {
-  background: #f1f5f9;
+  background: var(--app-hover);
 }
 
 /* ---------- responsive ---------- */
