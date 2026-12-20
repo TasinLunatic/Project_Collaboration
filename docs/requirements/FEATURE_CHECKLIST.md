@@ -30,10 +30,10 @@ Last updated: 2026-12-20
 - [✓] Backend compiles + tests green (`mvn test`)
 
 ## Day 4 — Projects & Team management (backend)
-- [ ] Project CRUD endpoints + leader rules
-- [ ] Member add/remove/role-change endpoints + duplicate/last-leader rules
-- [ ] User search for member addition
-- [ ] Project & membership tests — pass
+- [✓] Project CRUD endpoints + leader rules + creation rule (D11: leaders + new users)
+- [✓] Member add/remove/role-change endpoints + duplicate/last-leader rules
+- [✓] User search for member addition
+- [✓] Project & membership tests — 47/47 green (2026-12-20)
 
 ## Day 5 — Tasks & Kanban API (MVP backend)
 - [ ] Task CRUD + assignment rules (assignee must be project member)

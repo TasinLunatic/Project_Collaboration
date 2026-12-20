@@ -5,6 +5,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.OnDelete;
+import org.hibernate.annotations.OnDeleteAction;
 
 import java.time.LocalDateTime;
 
@@ -25,9 +27,11 @@ public class DocumentFeedback {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    // Deleting a document removes its feedback (matches schema.sql cascade).
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "document_id", nullable = false,
             foreignKey = @ForeignKey(name = "fk_feedback_document"))
+    @OnDelete(action = OnDeleteAction.CASCADE)
     private Document document;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
@@ -35,9 +39,11 @@ public class DocumentFeedback {
             foreignKey = @ForeignKey(name = "fk_feedback_advisor"))
     private User advisor;
 
+    // Deleting a project removes its feedback rows (matches schema.sql cascade).
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "project_id", nullable = false,
             foreignKey = @ForeignKey(name = "fk_feedback_project"))
+    @OnDelete(action = OnDeleteAction.CASCADE)
     private Project project;
 
     @Column(nullable = false, columnDefinition = "TEXT")

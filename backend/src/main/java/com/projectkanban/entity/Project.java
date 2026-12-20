@@ -10,8 +10,6 @@ import org.hibernate.annotations.UpdateTimestamp;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.List;
 
 /**
  * A team's project. Team membership (including the Team Leader role) is
@@ -55,9 +53,13 @@ public class Project {
             foreignKey = @ForeignKey(name = "fk_projects_created_by"))
     private User createdBy;
 
-    /** Team memberships (including the leader and advisor assignments). */
-    @OneToMany(mappedBy = "project")
-    private List<ProjectMember> memberships = new ArrayList<>();
+    /*
+     * Deliberately NO reverse @OneToMany to project_members here: child rows
+     * are deleted by the database ON DELETE CASCADE. Mapping the reverse
+     * collection would make Hibernate try to null the FK column before the
+     * delete, which violates NOT NULL and breaks project deletion.
+     * Member queries go through ProjectMemberRepository instead.
+     */
 
     @CreationTimestamp
     @Column(name = "created_at", nullable = false, updatable = false)

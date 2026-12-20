@@ -11,9 +11,10 @@ public interface ProjectRepository extends JpaRepository<Project, Long> {
 
     /**
      * All projects the user participates in (any role), newest first.
-     * One row per membership, but a user has at most one membership per
-     * project thanks to the unique constraint.
+     * Navigates from the membership side — there is deliberately no reverse
+     * collection on Project (deletion relies on the DB cascade).
      */
-    @Query("select distinct p from Project p join p.memberships m where m.user.id = :userId order by p.createdAt desc")
+    @Query("select distinct m.project from ProjectMember m "
+            + "where m.user.id = :userId order by m.project.createdAt desc")
     List<Project> findAllForUser(@Param("userId") Long userId);
 }

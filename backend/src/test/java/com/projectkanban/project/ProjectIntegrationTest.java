@@ -303,7 +303,8 @@ class ProjectIntegrationTest {
     void getProject_returnsStatsAndTeamInfo() throws Exception {
         String token = register("proj_leader12");
         long projectId = createProject(token, "Stats Project");
-        addMember(token, projectId, register("proj_member3"), "MEMBER");
+        register("proj_member3");
+        addMember(token, projectId, "proj_member3", "MEMBER");
 
         mockMvc.perform(get("/api/v1/projects/" + projectId)
                         .header("Authorization", "Bearer " + token))
@@ -448,7 +449,8 @@ class ProjectIntegrationTest {
     void removeMember_success_andLastLeaderProtected() throws Exception {
         String token = register("proj_leader19");
         long projectId = createProject(token, "Remove Project");
-        long memberMembershipId = addMember(token, projectId, register("proj_member11"), "MEMBER");
+        register("proj_member11");
+        long memberMembershipId = addMember(token, projectId, "proj_member11", "MEMBER");
 
         mockMvc.perform(delete("/api/v1/projects/" + projectId + "/members/" + memberMembershipId)
                         .header("Authorization", "Bearer " + token))
