@@ -15,6 +15,9 @@ public interface ProjectMemberRepository extends JpaRepository<ProjectMember, Lo
 
     List<ProjectMember> findByProjectId(Long projectId);
 
+    /** All memberships of one user (used to scope dashboard statistics). */
+    List<ProjectMember> findByUserId(Long userId);
+
     long countByProjectIdAndRole(Long projectId, ProjectRole role);
 
     /**

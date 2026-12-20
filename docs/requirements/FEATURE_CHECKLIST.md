@@ -36,30 +36,36 @@ Last updated: 2026-12-20
 - [✓] Project & membership tests — 47/47 green (2026-12-20)
 
 ## Day 5 — Tasks & Kanban API (MVP backend)
-- [ ] Task CRUD + assignment rules (assignee must be project member)
-- [ ] `PATCH /tasks/{id}/status` with role rules (member: own tasks only)
-- [ ] Overdue calculation (service + SQL) and 4-case overdue tests
-- [ ] Task filters/sorting endpoints
-- [ ] Task & overdue tests — pass
+- [✓] Task CRUD + assignment rules (assignee must be project member)
+- [✓] `PATCH /tasks/{id}/status` with role rules (member: own tasks only)
+- [✓] Overdue calculation (service + SQL) and 4-case overdue tests
+- [✓] Task filters/sorting endpoints
+- [✓] Task & overdue tests — 75/75 green (2026-12-20)
+
+## Day 7 (pulled forward) — Statistics backend
+- [✓] Statistics endpoints: project stats, task-status distribution, member workload, dashboard
+- [✓] Analytics tests — completion rate, distribution, workload, empty-project, scoping — green
 
 ## Day 5–6 — Frontend foundation, Projects, Kanban UI
-- [ ] Vite + Vue 3 scaffold, Element Plus, Pinia, Axios, ECharts
-- [ ] Auth pages (login/register) + auth store + token interceptor
-- [ ] Main layout (sidebar, topbar, breadcrumbs, responsive nav, profile dropdown)
-- [ ] Router + guards + permission-filtered sidebar
-- [ ] Dashboard (stat cards + charts, empty states)
-- [ ] Project list / create-edit / details (tabs: Overview, Kanban, Team, Documents, Analytics)
-- [ ] Team management UI (add member, role change, remove)
-- [ ] Kanban board: 3 columns, drag-and-drop (vuedraggable), overdue badges, filters, task dialogs
-- [ ] Frontend unit tests (Vitest) for stores/overdue util — pass
-- [ ] Frontend production build passes
+- [✓] Vite + Vue 3 scaffold, Element Plus, Pinia, Axios, ECharts, design system
+- [✓] Auth pages (login/register) + auth store + token interceptor (401 → login)
+- [✓] Main layout (sidebar, topbar, breadcrumbs, responsive nav + drawer, profile dropdown)
+- [✓] Router + guards + permission-aware UI (New Project button mirrors backend rule D11)
+- [✓] Dashboard (stat cards + doughnut + per-project progress, empty/error states)
+- [✓] Project list / create-edit / details (tabs: Overview, Kanban, Team)
+- [✓] Team management UI (search + add member, role change, remove, last-leader note)
+- [✓] Kanban board: 3 columns, drag-and-drop (vuedraggable), overdue badges, filters, sort, task dialogs
+- [✓] Analytics page (project selector, stat cards, doughnut, workload bars + table view)
+- [✓] Frontend unit tests (Vitest) — 16/16 green (2026-12-20)
+- [✓] Frontend production build passes (`vite build`, vendor chunks split)
 
 ## Day 7 — Documents, Feedback, Analytics
 - [ ] Document upload (multipart, validation) + list + detail + download + delete
 - [ ] Advisor feedback UI (post on advised projects, view history)
-- [ ] Statistics endpoints (project + dashboard)
-- [ ] Analytics page: ECharts doughnut/bar/completion, real data
-- [ ] Document/feedback/analytics tests — pass
+- [✓] Statistics endpoints (project + dashboard)
+- [✓] Analytics page: ECharts doughnut/bar/completion, real data
+- [✓] Analytics tests — pass (completion rate, distribution, workload, empty, scoping)
+- [ ] Document/feedback tests — pass
 
 ## Day 8 — MySQL verification & peer testing prep
 - [ ] Run `schema.sql` + `sample_data.sql` on real MySQL 8

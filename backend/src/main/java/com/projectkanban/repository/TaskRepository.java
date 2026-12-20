@@ -47,6 +47,8 @@ public interface TaskRepository extends JpaRepository<Task, Long> {
     long countOverdue(@Param("projectId") Long projectId);
 
     // --- dashboard aggregates (across several projects) ---
+    List<Task> findByProjectIdIn(Collection<Long> projectIds);
+
     long countByProjectIdInAndStatus(Collection<Long> projectIds, com.projectkanban.entity.TaskStatus status);
 
     @Query("""
