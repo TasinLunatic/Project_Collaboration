@@ -1,0 +1,39 @@
+# --- Java / Maven ---
+backend/target/
+*.class
+*.jar
+!.mvn/wrapper/maven-wrapper.jar
+
+# --- Node / Vue ---
+frontend/node_modules/
+frontend/dist/
+frontend/coverage/
+npm-debug.log*
+
+# --- Environment & secrets (never commit real credentials) ---
+.env
+.env.*
+!.env.example
+!.env.example.properties
+backend/.env.properties
+
+# --- Uploaded files (runtime data, not source code) ---
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# --- IDE ---
+.idea/
+*.iml
+.vscode/
+*.swp
+
+# --- OS ---
+Thumbs.db
+.DS_Store
+*.log
+
+# --- Instructor course documents (not part of the deliverable repo) ---
+/Course_Guidelines_and_Grading_Rubric.docx
+/Project_Topic_Bank.docx
+/prompt.txt
+/~$*.docx

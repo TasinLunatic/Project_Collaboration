@@ -1,0 +1,21 @@
+flowchart TD
+    Q["HTTP request to /api/v1/**"] --> J{"JWT signature +<br/>expiry valid?"}
+    J -->|no| U["401 Unauthorized (JSON)"]
+    J -->|yes| S["Load fresh user from DB<br/>-> SecurityContext principal"]
+    S --> G{"Endpoint rule +<br/>@PreAuthorize / PermissionService"}
+    G --> P{"User participates in the<br/>target project<br/>(any role)?"}
+    P -->|no| N["404 Not Found<br/>(resource hidden, no leakage)"]
+    P -->|yes| R{"Project role permits<br/>this action?"}
+    R -->|no| F["403 Forbidden (JSON)"]
+    R -->|yes| RL{"Resource-level rule<br/>(e.g. member may move<br/>only OWN tasks)?"}
+    RL -->|no| FF["403 Forbidden (JSON)"]
+    RL -->|yes| B{"Bean Validation +<br/>business rules pass?"}
+    B -->|no| V["400 Bad Request<br/>(meaningful messages)"]
+    B -->|yes| O["Service executes in transaction<br/>-> 200/201/204 JSON"]
+
+    style U fill:#fde8e8,stroke:#dc2626
+    style N fill:#fde8e8,stroke:#dc2626
+    style F fill:#fde8e8,stroke:#dc2626
+    style FF fill:#fde8e8,stroke:#dc2626
+    style V fill:#fffbeb,stroke:#d97706
+    style O fill:#ecfdf5,stroke:#059669

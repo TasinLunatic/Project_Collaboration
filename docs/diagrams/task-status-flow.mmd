@@ -1,0 +1,14 @@
+flowchart LR
+    A["To Do<br/>(TODO)"] -->|"member: own tasks only<br/>leader: any task"| B["In Progress<br/>(IN_PROGRESS)"]
+    B -->|"same rules"| C["Completed<br/>(COMPLETED)"]
+    B -->|"moved back"| A
+    C -->|"reopened"| B
+
+    X{"due_date < today<br/>AND status != COMPLETED"} -->|true| O["OVERDUE badge<br/>+ days overdue<br/>(computed, not stored)"]
+    X -->|false| N["No badge"]
+    C -.->|"completing clears the flag automatically"| N
+
+    style O fill:#fde8e8,stroke:#dc2626
+    style A fill:#eef2ff,stroke:#4f46e5
+    style B fill:#fffbeb,stroke:#d97706
+    style C fill:#ecfdf5,stroke:#059669

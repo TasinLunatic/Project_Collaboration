@@ -1,0 +1,91 @@
+# Feature Checklist & Progress Tracker
+
+**Legend:** `[ ]` not started · `[~]` in progress · `[x]` implemented · `[✓]` implemented **and** tested (build + automated tests executed)
+
+Last updated: 2026-12-20
+
+---
+
+## Day 1–2 — Requirements & Design
+- [✓] Course documents read (guidelines + topic bank)
+- [✓] Topic 4 requirements confirmed and scoped
+- [✓] `docs/requirements/REQUIREMENTS.md`
+- [✓] Feature checklist (this file)
+- [✓] `docs/requirements/DEVELOPMENT_PLAN.md`
+- [✓] `docs/design/DESIGN.md` (architecture, ER, workflows, permission matrix, API overview, wireframes)
+- [✓] Diagrams: ER, task-status flow, membership workflow, permission pipeline (`docs/diagrams/`)
+- [✓] `database/schema.sql`
+- [✓] `database/sample_data.sql`
+- [✓] `database/README.md`
+
+## Day 3 — Backend foundation & Authentication
+- [ ] Maven project, pom.xml (Java 21, Spring Boot 3.x, deps)
+- [ ] Config: application.yml + .env.properties mechanism, CORS, OpenAPI
+- [ ] JPA entities (6 tables) + repositories
+- [ ] JWT service + security filter chain + JSON 401/403 handlers
+- [ ] Register / login / logout / me endpoints + DTOs + validation
+- [ ] Profile view/edit + password change endpoints
+- [ ] Global exception handler (`@RestControllerAdvice`)
+- [ ] Auth & security tests (JUnit 5, H2 MySQL mode) — pass
+- [ ] Backend compiles + tests green (`mvn test`)
+
+## Day 4 — Projects & Team management (backend)
+- [ ] Project CRUD endpoints + leader rules
+- [ ] Member add/remove/role-change endpoints + duplicate/last-leader rules
+- [ ] User search for member addition
+- [ ] Project & membership tests — pass
+
+## Day 5 — Tasks & Kanban API (MVP backend)
+- [ ] Task CRUD + assignment rules (assignee must be project member)
+- [ ] `PATCH /tasks/{id}/status` with role rules (member: own tasks only)
+- [ ] Overdue calculation (service + SQL) and 4-case overdue tests
+- [ ] Task filters/sorting endpoints
+- [ ] Task & overdue tests — pass
+
+## Day 5–6 — Frontend foundation, Projects, Kanban UI
+- [ ] Vite + Vue 3 scaffold, Element Plus, Pinia, Axios, ECharts
+- [ ] Auth pages (login/register) + auth store + token interceptor
+- [ ] Main layout (sidebar, topbar, breadcrumbs, responsive nav, profile dropdown)
+- [ ] Router + guards + permission-filtered sidebar
+- [ ] Dashboard (stat cards + charts, empty states)
+- [ ] Project list / create-edit / details (tabs: Overview, Kanban, Team, Documents, Analytics)
+- [ ] Team management UI (add member, role change, remove)
+- [ ] Kanban board: 3 columns, drag-and-drop (vuedraggable), overdue badges, filters, task dialogs
+- [ ] Frontend unit tests (Vitest) for stores/overdue util — pass
+- [ ] Frontend production build passes
+
+## Day 7 — Documents, Feedback, Analytics
+- [ ] Document upload (multipart, validation) + list + detail + download + delete
+- [ ] Advisor feedback UI (post on advised projects, view history)
+- [ ] Statistics endpoints (project + dashboard)
+- [ ] Analytics page: ECharts doughnut/bar/completion, real data
+- [ ] Document/feedback/analytics tests — pass
+
+## Day 8 — MySQL verification & peer testing prep
+- [ ] Run `schema.sql` + `sample_data.sql` on real MySQL 8
+- [ ] End-to-end manual verification of all three roles against MySQL
+- [ ] Peer-testing bug report template (`docs/testing/BUG_REPORT_TEMPLATE.md`)
+
+## Day 9 — Bug fixing & final verification
+- [ ] Fix any issues found during verification/peer testing
+- [ ] Full regression: backend tests + frontend tests
+- [ ] `README.md` (setup verified step by step)
+- [ ] `docs/testing/TEST_REPORT.md` with real results
+- [ ] `docs/API_DOCUMENTATION.md` + Swagger UI confirmed
+
+## Day 10 — Defense preparation
+- [ ] `docs/AI_USAGE_LOG.md` (with sections for student to complete)
+- [ ] `docs/FINAL_DEFENSE_PREPARATION.md` (code-anchored Q&A)
+- [ ] Live demo script (3–5 min) + code walkthrough script (2–3 min)
+- [ ] Presentation slides outline
+- [ ] Final acceptance checklist (Part 23 of prompt) verified end-to-end
+
+## Final acceptance checklist (Part 23)
+- [ ] Authentication: register, login, JWT, profile, BCrypt
+- [ ] Projects: leader CRUD, member mgmt, project-level roles, data isolation
+- [ ] Kanban: 3 columns, create/assign/edit/delete, status persists in MySQL, overdue works
+- [ ] Documents: upload/download/organize, authorization, advisor feedback
+- [ ] Analytics: completion rate, distribution, workload — real backend data
+- [ ] Security: all three roles restricted correctly, unauthorized API/file access blocked
+- [ ] Engineering: backend builds, frontend builds, SQL executes, tests execute, no console errors
+- [ ] Course submission: design materials, MVP, change-request response, peer issues, AI log, ER + workflow diagrams, test report, presentation, defense prep

@@ -1,0 +1,14 @@
+flowchart TD
+    R["Registered user<br/>(no project privileges yet)"] -->|"Team Leader adds by username/email"| M{"Membership<br/>(project_id, user_id)<br/>already exists?"}
+    M -->|no| C["INSERT project_members<br/>role = MEMBER or FACULTY_ADVISOR"]
+    M -->|yes| E["409 Conflict<br/>duplicate membership rejected"]
+    C --> T{"Leader changes role?"}
+    T -->|"promote MEMBER -> TEAM_LEADER"| P["Role updated<br/>(leadership transfer)"]
+    T -->|"remove / demote a member"| L{"Is this the only<br/>TEAM_LEADER?"}
+    L -->|yes| F["409 Conflict<br/>transfer leadership first"]
+    L -->|no| D["Membership removed<br/>or role changed"]
+    P --> L2{"Old leader removed<br/>after transfer?"} -->|yes| OK["Project keeps exactly one leader"]
+
+    style E fill:#fde8e8,stroke:#dc2626
+    style F fill:#fde8e8,stroke:#dc2626
+    style C fill:#ecfdf5,stroke:#059669

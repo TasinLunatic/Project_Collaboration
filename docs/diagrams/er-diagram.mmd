@@ -1,0 +1,76 @@
+erDiagram
+    USERS ||--o{ PROJECT_MEMBERS : "participates via"
+    PROJECTS ||--o{ PROJECT_MEMBERS : "has team of"
+    USERS ||--o{ PROJECTS : "creates"
+    PROJECTS ||--o{ TASKS : "contains"
+    USERS ||--o{ TASKS : "created_by"
+    USERS |o--o{ TASKS : "assigned_to"
+    PROJECTS ||--o{ DOCUMENTS : "archives"
+    USERS ||--o{ DOCUMENTS : "uploads"
+    DOCUMENTS ||--o{ DOCUMENT_FEEDBACK : "receives"
+    USERS ||--o{ DOCUMENT_FEEDBACK : "advisor writes"
+    PROJECTS ||--o{ DOCUMENT_FEEDBACK : "scoped by"
+
+    USERS {
+        bigint id PK
+        varchar full_name
+        varchar username UK
+        varchar email UK
+        varchar password_hash
+        datetime created_at
+        datetime updated_at
+    }
+    PROJECTS {
+        bigint id PK
+        varchar name
+        text description
+        date start_date
+        date deadline
+        enum status "ACTIVE|COMPLETED|ARCHIVED"
+        varchar category
+        bigint created_by FK
+        datetime created_at
+        datetime updated_at
+    }
+    PROJECT_MEMBERS {
+        bigint id PK
+        bigint project_id FK
+        bigint user_id FK
+        enum role "TEAM_LEADER|MEMBER|FACULTY_ADVISOR"
+        datetime joined_at
+    }
+    TASKS {
+        bigint id PK
+        bigint project_id FK
+        varchar title
+        text description
+        bigint assigned_to FK "nullable"
+        bigint created_by FK
+        date start_date
+        date due_date
+        enum status "TODO|IN_PROGRESS|COMPLETED"
+        enum priority "LOW|MEDIUM|HIGH|URGENT"
+        datetime created_at
+        datetime updated_at
+    }
+    DOCUMENTS {
+        bigint id PK
+        bigint project_id FK
+        bigint uploaded_by FK
+        varchar original_filename
+        varchar stored_filename UK
+        varchar storage_path
+        enum category "REQUIREMENT_SPECIFICATION|DESIGN_DOCUMENT|TEST_REPORT|PROJECT_REPORT|PRESENTATION|OTHER"
+        varchar file_extension
+        bigint file_size
+        varchar description
+        datetime uploaded_at
+    }
+    DOCUMENT_FEEDBACK {
+        bigint id PK
+        bigint document_id FK
+        bigint advisor_id FK
+        bigint project_id FK
+        text comment
+        datetime created_at
+    }
