@@ -19,15 +19,15 @@ Last updated: 2026-12-20
 - [✓] `database/README.md`
 
 ## Day 3 — Backend foundation & Authentication
-- [ ] Maven project, pom.xml (Java 21, Spring Boot 3.x, deps)
-- [ ] Config: application.yml + .env.properties mechanism, CORS, OpenAPI
-- [ ] JPA entities (6 tables) + repositories
-- [ ] JWT service + security filter chain + JSON 401/403 handlers
-- [ ] Register / login / logout / me endpoints + DTOs + validation
-- [ ] Profile view/edit + password change endpoints
-- [ ] Global exception handler (`@RestControllerAdvice`)
-- [ ] Auth & security tests (JUnit 5, H2 MySQL mode) — pass
-- [ ] Backend compiles + tests green (`mvn test`)
+- [✓] Maven project, pom.xml (Java 21, Spring Boot 3.5.4, deps)
+- [✓] Config: application.yml + .env.properties mechanism, CORS, OpenAPI
+- [✓] JPA entities (6 tables) + repositories
+- [✓] JWT service + security filter chain + JSON 401/403 handlers
+- [✓] Register / login / logout / me endpoints + DTOs + validation
+- [✓] Profile view/edit + password change endpoints + user search
+- [✓] Global exception handler (`@RestControllerAdvice`)
+- [✓] Auth & security tests (JUnit 5, H2 MySQL mode) — 26/26 green (2026-12-20)
+- [✓] Backend compiles + tests green (`mvn test`)
 
 ## Day 4 — Projects & Team management (backend)
 - [ ] Project CRUD endpoints + leader rules

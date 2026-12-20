@@ -22,4 +22,10 @@ public interface ProjectMemberRepository extends JpaRepository<ProjectMember, Lo
      * project from losing its only leader.
      */
     boolean existsByProjectIdAndRoleAndUserIdNot(Long projectId, ProjectRole role, Long userId);
+
+    /** Project-creation rule: does the user belong to any project? */
+    boolean existsByUserId(Long userId);
+
+    /** Project-creation rule: does the user lead at least one project? */
+    boolean existsByUserIdAndRole(Long userId, ProjectRole role);
 }

@@ -5,14 +5,13 @@ import com.projectkanban.dto.auth.LoginRequest;
 import com.projectkanban.dto.auth.RegisterRequest;
 import com.projectkanban.dto.common.MessageResponse;
 import com.projectkanban.dto.user.UserProfileDto;
-import com.projectkanban.security.UserPrincipal;
 import com.projectkanban.service.AuthService;
 import com.projectkanban.service.UserService;
+import com.projectkanban.util.SecurityUtils;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
-import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -54,8 +53,7 @@ public class AuthController {
 
     @GetMapping("/me")
     @Operation(summary = "Profile of the currently authenticated user")
-    public UserProfileDto me(Authentication authentication) {
-        UserPrincipal principal = (UserPrincipal) authentication.getPrincipal();
-        return userService.getProfile(principal.getId());
+    public UserProfileDto me() {
+        return userService.getProfile(SecurityUtils.currentUserId());
     }
 }

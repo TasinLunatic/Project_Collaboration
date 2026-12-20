@@ -5,13 +5,12 @@ import com.projectkanban.dto.user.ChangePasswordRequest;
 import com.projectkanban.dto.user.UpdateProfileRequest;
 import com.projectkanban.dto.user.UserProfileDto;
 import com.projectkanban.dto.user.UserSearchDto;
-import com.projectkanban.security.UserPrincipal;
 import com.projectkanban.service.UserService;
+import com.projectkanban.util.SecurityUtils;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Size;
-import org.springframework.security.core.Authentication;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
@@ -31,22 +30,20 @@ public class UserController {
 
     @GetMapping("/me")
     @Operation(summary = "Get my profile")
-    public UserProfileDto me(Authentication authentication) {
-        return userService.getProfile(currentUserId(authentication));
+    public UserProfileDto me() {
+        return userService.getProfile(SecurityUtils.currentUserId());
     }
 
     @PutMapping("/me")
     @Operation(summary = "Update my full name and email")
-    public UserProfileDto updateMe(@Valid @RequestBody UpdateProfileRequest request,
-                                   Authentication authentication) {
-        return userService.updateProfile(currentUserId(authentication), request);
+    public UserProfileDto updateMe(@Valid @RequestBody UpdateProfileRequest request) {
+        return userService.updateProfile(SecurityUtils.currentUserId(), request);
     }
 
     @PutMapping("/me/password")
     @Operation(summary = "Change my password (current password required)")
-    public MessageResponse changePassword(@Valid @RequestBody ChangePasswordRequest request,
-                                          Authentication authentication) {
-        userService.changePassword(currentUserId(authentication), request);
+    public MessageResponse changePassword(@Valid @RequestBody ChangePasswordRequest request) {
+        userService.changePassword(SecurityUtils.currentUserId(), request);
         return new MessageResponse("Password changed successfully");
     }
 
@@ -60,9 +57,5 @@ public class UserController {
             @RequestParam @Size(min = 2, max = 50,
                     message = "Search query must be 2-50 characters") String q) {
         return userService.searchUsers(q);
-    }
-
-    private Long currentUserId(Authentication authentication) {
-        return ((UserPrincipal) authentication.getPrincipal()).getId();
     }
 }

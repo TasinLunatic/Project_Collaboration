@@ -34,6 +34,8 @@ public interface TaskRepository extends JpaRepository<Task, Long> {
                       @Param("search") String search,
                       @Param("overdueOnly") boolean overdueOnly);
 
+    long countByProjectId(Long projectId);
+
     long countByProjectIdAndStatus(Long projectId, com.projectkanban.entity.TaskStatus status);
 
     @Query("""
