@@ -1,8 +1,10 @@
 package com.projectkanban.security;
 
+import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.security.oauth2.client.registration.ClientRegistrationRepository;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
@@ -51,22 +53,43 @@ public class SecurityConfig {
     }
 
     @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http,
-                                                   CorsConfigurationSource corsConfigurationSource)
+    public SecurityFilterChain securityFilterChain(
+            HttpSecurity http,
+            CorsConfigurationSource corsConfigurationSource,
+            ObjectProvider<ClientRegistrationRepository> oauthClientRepositoryProvider,
+            OAuth2LoginSuccessHandler oauth2LoginSuccessHandler)
             throws Exception {
         http
                 .csrf(AbstractHttpConfigurer::disable)
                 .cors(cors -> cors.configurationSource(corsConfigurationSource))
+                /*
+                 * IF_REQUIRED instead of STATELESS: API authentication is still
+                 * JWT-only and never creates sessions, but the OAuth redirect
+                 * dance needs a transient session to hold its state parameter.
+                 */
                 .sessionManagement(session ->
-                        session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+                        session.sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED))
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/api/v1/auth/register", "/api/v1/auth/login").permitAll()
+                        .requestMatchers("/api/v1/auth/register", "/api/v1/auth/login",
+                                "/api/v1/auth/social-providers").permitAll()
+                        .requestMatchers("/oauth2/**", "/login/oauth2/**").permitAll()
                         .requestMatchers("/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
                         .anyRequest().authenticated())
                 .exceptionHandling(ex -> ex
                         .authenticationEntryPoint(authenticationEntryPoint)
                         .accessDeniedHandler(accessDeniedHandler))
                 .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
+
+        // Social login exists only when a provider is actually configured —
+        // without credentials the endpoints are absent and the UI explains why.
+        ClientRegistrationRepository oauthRepository = oauthClientRepositoryProvider.getIfAvailable();
+        boolean anyProviderConfigured = oauthRepository != null
+                && (oauthRepository.findByRegistrationId("github") != null
+                || oauthRepository.findByRegistrationId("google") != null
+                || oauthRepository.findByRegistrationId("apple") != null);
+        if (anyProviderConfigured) {
+            http.oauth2Login(oauth -> oauth.successHandler(oauth2LoginSuccessHandler));
+        }
 
         return http.build();
     }

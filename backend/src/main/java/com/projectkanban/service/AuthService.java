@@ -17,6 +17,9 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.Map;
+import java.util.UUID;
+
 /**
  * Registration, login and token issuing.
  *
@@ -66,6 +69,66 @@ public class AuthService {
         return new AuthResponse(
                 jwtService.generateToken(user.getId(), user.getUsername()),
                 UserMapper.toSummary(user));
+    }
+
+    /**
+     * Social sign-in (Change Request 5): finds the local user for a provider
+     * identity, or creates one. Accounts LINK automatically by email when the
+     * provider email matches an existing account; otherwise a new account is
+     * created with a synthesized username/email and a random password hash
+     * (password login is disabled until the user sets one — impossible to
+     * guess, by design).
+     */
+    @Transactional
+    public User findOrCreateOAuthUser(String provider, Map<String, Object> attributes) {
+        String email = firstNonBlank(attributes.get("email"));
+        if (email != null) {
+            User existing = userRepository.findByEmailIgnoreCase(email).orElse(null);
+            if (existing != null) {
+                return existing; // account linking by email
+            }
+        }
+
+        String providerId = firstNonBlank(
+                attributes.get("sub"), attributes.get("id"), attributes.get("login"),
+                UUID.randomUUID().toString().substring(0, 8));
+        String displayName = firstNonBlank(
+                attributes.get("name"), attributes.get("login"), provider + "_user");
+
+        String username = uniqueUsername(sanitizeUsername(provider + "_" + providerId));
+
+        User user = new User();
+        user.setFullName(displayName.length() > 100 ? displayName.substring(0, 100) : displayName);
+        user.setUsername(username);
+        user.setEmail(email != null ? email.toLowerCase() : username + "@oauth.local");
+        user.setShowEmail(true);
+        // random BCrypt hash: email/password login stays disabled for this account
+        user.setPasswordHash(passwordEncoder.encode(UUID.randomUUID().toString()));
+        userRepository.save(user);
+        return user;
+    }
+
+    private String firstNonBlank(Object... values) {
+        for (Object value : values) {
+            if (value != null && !value.toString().isBlank()) {
+                return value.toString().trim();
+            }
+        }
+        return null;
+    }
+
+    private String sanitizeUsername(String raw) {
+        String sanitized = raw.toLowerCase().replaceAll("[^a-z0-9._-]", "_");
+        return sanitized.length() > 40 ? sanitized.substring(0, 40) : sanitized;
+    }
+
+    private String uniqueUsername(String base) {
+        String candidate = base;
+        int suffix = 1;
+        while (userRepository.existsByUsernameIgnoreCase(candidate)) {
+            candidate = base + suffix++;
+        }
+        return candidate;
     }
 
     /** Authenticates with username OR email and returns a fresh JWT. */

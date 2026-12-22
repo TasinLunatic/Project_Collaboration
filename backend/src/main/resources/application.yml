@@ -33,6 +33,7 @@ server:
     include-message: never
 
 app:
+  frontend-url: ${FRONTEND_URL:http://localhost:3001}
   jwt:
     # No default on purpose: the app refuses to start without a real secret
     # (set it in .env.properties). This prevents "secret-in-source-code".

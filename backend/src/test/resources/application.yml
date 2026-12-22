@@ -19,6 +19,7 @@ server:
     include-stacktrace: never
 
 app:
+  frontend-url: http://localhost:3001
   jwt:
     secret: "test-secret-key-0123456789abcdef0123456789abcdef"
     expiration-ms: 3600000

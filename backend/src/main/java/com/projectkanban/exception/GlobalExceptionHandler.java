@@ -65,6 +65,14 @@ public class GlobalExceptionHandler {
                 "Invalid value for parameter '" + ex.getName() + "'", null, request);
     }
 
+    /** Unknown paths (e.g. /oauth2/... without configured providers) -> proper 404. */
+    @ExceptionHandler(org.springframework.web.servlet.resource.NoResourceFoundException.class)
+    public ResponseEntity<ApiError> handleNoResource(
+            org.springframework.web.servlet.resource.NoResourceFoundException ex,
+            HttpServletRequest request) {
+        return build(HttpStatus.NOT_FOUND, "Resource not found", null, request);
+    }
+
     @ExceptionHandler(MaxUploadSizeExceededException.class)
     public ResponseEntity<ApiError> handleUploadTooLarge(MaxUploadSizeExceededException ex,
                                                          HttpServletRequest request) {

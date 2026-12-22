@@ -17,6 +17,11 @@ export default defineConfig({
       '/api': {
         target: 'http://localhost:8080',
         changeOrigin: true
+      },
+      // social sign-in (Spring Security OAuth2 endpoints)
+      '/oauth2': {
+        target: 'http://localhost:8080',
+        changeOrigin: true
       }
     }
   },

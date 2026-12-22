@@ -19,6 +19,12 @@ const routes = [
     meta: { public: true, title: 'Register' }
   },
   {
+    path: '/auth-callback',
+    name: 'auth-callback',
+    component: () => import('@/views/auth/AuthCallbackView.vue'),
+    meta: { public: true, title: 'Signing in' }
+  },
+  {
     path: '/',
     component: () => import('@/layouts/MainLayout.vue'),
     meta: { requiresAuth: true },

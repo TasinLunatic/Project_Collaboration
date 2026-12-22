@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.projectkanban.entity.User;
 import com.projectkanban.repository.UserRepository;
+import com.projectkanban.service.AuthService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
@@ -41,6 +42,9 @@ class AuthIntegrationTest {
 
     @Autowired
     private PasswordEncoder passwordEncoder;
+
+    @Autowired
+    private AuthService authService;
 
     // ------------------------------------------------------------------
     // helpers
@@ -350,6 +354,74 @@ class AuthIntegrationTest {
                 .andExpect(jsonPath("$.bio").value(nullValue()))
                 // showEmail was omitted -> the privacy setting is preserved
                 .andExpect(jsonPath("$.showEmail").value(false));
+    }
+
+    @Test
+    void socialProviders_endpointIsPublic_andReportsNothingEnabledByDefault() throws Exception {
+        mockMvc.perform(get("/api/v1/auth/social-providers"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$", hasSize(3)))
+                .andExpect(jsonPath("$[?(@.id=='github')].enabled").value(false))
+                .andExpect(jsonPath("$[?(@.id=='google')].enabled").value(false))
+                .andExpect(jsonPath("$[?(@.id=='apple')].enabled").value(false))
+                .andExpect(jsonPath("$[?(@.id=='apple')].note").exists());
+    }
+
+    @Test
+    void oauthUser_isCreatedWithSynthesizedIdentity() throws Exception {
+        register("oauth_helper1", "oauth.helper1@example.com");
+
+        User created = authService.findOrCreateOAuthUser("google", Map.of(
+                "sub", "123456789",
+                "name", "OAuth Test User",
+                "email", "oauth.newcomer@example.com"));
+
+        assertThat(created.getUsername()).isEqualTo("google_123456789");
+        assertThat(created.getEmail()).isEqualTo("oauth.newcomer@example.com");
+        assertThat(created.getFullName()).isEqualTo("OAuth Test User");
+        // password login is disabled: a random BCrypt hash nobody knows
+        assertThat(created.getPasswordHash()).startsWith("$2");
+        assertThat(passwordEncoder.matches("Passw0rd!", created.getPasswordHash())).isFalse();
+    }
+
+    @Test
+    void oauthUser_withoutEmail_getsSynthesizedEmail() throws Exception {
+        register("oauth_helper2", "oauth.helper2@example.com");
+
+        User created = authService.findOrCreateOAuthUser("github", Map.of(
+                "id", 42,
+                "login", "gh-user"));
+
+        assertThat(created.getUsername()).isEqualTo("github_42");
+        assertThat(created.getEmail()).isEqualTo("github_42@oauth.local");
+    }
+
+    @Test
+    void oauthUser_linksToExistingAccountByEmail() throws Exception {
+        register("link_target", "link.target@example.com");
+        User existing = userRepository.findByUsernameOrEmailIgnoreCase("link_target").orElseThrow();
+
+        User linked = authService.findOrCreateOAuthUser("github", Map.of(
+                "login", "someone-else",
+                "id", 99,
+                "email", "link.target@example.com"));
+
+        assertThat(linked.getId()).isEqualTo(existing.getId());
+        // no duplicate account was created
+        assertThat(userRepository.existsByUsernameIgnoreCase("github_99")).isFalse();
+    }
+
+    @Test
+    void oauthUser_usernameCollision_getsUniqueSuffix() throws Exception {
+        register("google_42", "collision.42@example.com");
+
+        User created = authService.findOrCreateOAuthUser("google", Map.of(
+                "sub", "42",
+                "name", "Collision User"));
+
+        assertThat(created.getUsername()).isNotEqualTo("google_42");
+        assertThat(created.getUsername()).startsWith("google_42");
+        assertThat(userRepository.existsByUsernameIgnoreCase(created.getUsername())).isTrue();
     }
 
     @Test

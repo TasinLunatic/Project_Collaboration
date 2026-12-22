@@ -4,6 +4,8 @@ import { useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import { useAuthStore } from '@/stores/auth'
 import { errorMessage } from '@/services/http'
+import AuthShell from '@/components/auth/AuthShell.vue'
+import SocialButtons from '@/components/auth/SocialButtons.vue'
 
 const auth = useAuthStore()
 const router = useRouter()
@@ -73,104 +75,104 @@ async function submit() {
 </script>
 
 <template>
-  <div class="auth-page">
-    <div class="auth-card">
-      <div class="auth-brand">
-        <span class="logo-mark"><el-icon :size="20"><DataBoard /></el-icon></span>
-        <h1 class="auth-title">Create your account</h1>
-        <p class="auth-subtitle">
-          You'll be able to join projects when a Team Leader adds you.
-        </p>
-      </div>
+  <AuthShell>
+    <h2 class="auth-title">Create your account</h2>
+    <p class="auth-subtitle">
+      Sign up with a social account or an email and password.
+    </p>
 
-      <el-form ref="formRef" :model="form" :rules="rules" label-position="top" @keyup.enter="submit">
-        <el-form-item label="Full name" prop="fullName">
-          <el-input v-model="form.fullName" placeholder="e.g. Tasin Rahman" />
-        </el-form-item>
+    <SocialButtons />
 
-        <el-form-item label="Username" prop="username">
+    <div class="divider"><span>or register with email</span></div>
+
+    <el-form
+      ref="formRef"
+      :model="form"
+      :rules="rules"
+      label-position="top"
+      @keyup.enter="submit"
+    >
+      <el-form-item label="Full name" prop="fullName">
+        <el-input v-model="form.fullName" placeholder="e.g. Tasin Rahman" />
+      </el-form-item>
+
+      <div class="form-row">
+        <el-form-item label="Username" prop="username" class="form-half">
           <el-input v-model="form.username" placeholder="e.g. tasin" />
         </el-form-item>
-
-        <el-form-item label="Email" prop="email">
+        <el-form-item label="Email" prop="email" class="form-half">
           <el-input v-model="form.email" placeholder="you@example.com" />
         </el-form-item>
-
-        <el-form-item label="Password" prop="password">
-          <el-input v-model="form.password" type="password" show-password placeholder="Min 8 chars" />
-        </el-form-item>
-
-        <el-form-item label="Confirm password" prop="confirmPassword">
-          <el-input v-model="form.confirmPassword" type="password" show-password placeholder="Repeat it" />
-        </el-form-item>
-
-        <el-button type="primary" size="large" class="submit-btn" :loading="loading" @click="submit">
-          Register
-        </el-button>
-      </el-form>
-
-      <div class="auth-footer">
-        <span class="text-secondary">Already registered?</span>
-        <router-link to="/login" class="link">Log in</router-link>
       </div>
+
+      <el-form-item label="Password" prop="password">
+        <el-input v-model="form.password" type="password" show-password placeholder="Min 8 chars" />
+      </el-form-item>
+
+      <el-form-item label="Confirm password" prop="confirmPassword">
+        <el-input v-model="form.confirmPassword" type="password" show-password placeholder="Repeat it" />
+      </el-form-item>
+
+      <el-button
+        type="primary"
+        size="large"
+        class="submit-btn"
+        :loading="loading"
+        @click="submit"
+      >
+        Register
+      </el-button>
+    </el-form>
+
+    <div class="auth-footer">
+      <span class="text-secondary">Already registered?</span>
+      <router-link to="/login" class="link">Log in</router-link>
     </div>
-  </div>
+  </AuthShell>
 </template>
 
 <style scoped>
-.auth-page {
-  min-height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
-  background:
-    radial-gradient(1000px 520px at 85% -12%, rgba(99, 102, 241, 0.1), transparent 60%),
-    radial-gradient(820px 440px at -8% 110%, rgba(56, 189, 248, 0.07), transparent 58%),
-    var(--bg);
-}
-.auth-card {
-  width: 100%;
-  max-width: 440px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  box-shadow: var(--shadow-3);
-  padding: 32px;
-}
-.auth-brand {
-  text-align: center;
-  margin-bottom: 22px;
-}
-.logo-mark {
-  width: 46px;
-  height: 46px;
-  border-radius: 13px;
-  background: linear-gradient(135deg, #6366f1, #8b5cf6);
-  box-shadow: 0 4px 16px rgba(99, 102, 241, 0.35);
-  color: #fff;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
 .auth-title {
-  margin: 14px 0 4px;
-  font-size: 21px;
+  margin: 0 0 4px;
+  font-size: 24px;
   font-weight: 700;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.022em;
 }
 .auth-subtitle {
-  margin: 0;
+  margin: 0 0 22px;
   color: var(--ink-3);
-  font-size: 13px;
+  font-size: 13.5px;
+}
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 18px 0;
+  color: var(--ink-4);
+  font-size: 12px;
+}
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+.form-row {
+  display: flex;
+  gap: 12px;
+}
+.form-half {
+  flex: 1;
 }
 .submit-btn {
   width: 100%;
   margin-top: 6px;
+  height: 42px;
 }
 .auth-footer {
   text-align: center;
-  margin-top: 16px;
+  margin: 18px 0 0;
   font-size: 13.5px;
 }
 .link {
@@ -178,5 +180,11 @@ async function submit() {
   text-decoration: none;
   font-weight: 550;
   margin-left: 6px;
+}
+@media (max-width: 480px) {
+  .form-row {
+    flex-direction: column;
+    gap: 0;
+  }
 }
 </style>

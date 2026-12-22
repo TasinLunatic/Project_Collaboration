@@ -100,6 +100,16 @@ Last updated: 2026-12-20
 - [✓] UserAvatar component with initials fallback wired app-wide (sidebar, team, kanban, project members, feedback, settings)
 - [✓] Backend tests 95/95 · Frontend tests 38/38 · live MySQL E2E verified
 
+## Change Request 5 (2026-12-22) — Premium auth pages & social sign-in
+- [✓] Split-screen login/register (deep-navy brand panel with grid/glow decorations, feature list, form panel)
+- [✓] Social buttons: Google / GitHub / Apple with brand marks
+- [✓] Real OAuth2 backend: providers built from env credentials (GITHUB/GOOGLE_CLIENT_ID+SECRET),
+      OAuth2 success handler issues our JWT, accounts link by email, synthesized identity for new users
+- [✓] Honest disabled-state dialog with exact enable steps (no fake buttons)
+- [✓] /auth/social-providers public endpoint + /auth-callback route (session from URL, cleaned on land)
+- [✓] Unknown paths return 404 JSON (was 500)
+- [✓] Backend tests 100/100 · Frontend tests 43/43 · live E2E verified
+
 ## Day 9 — Bug fixing & final verification
 - [ ] Fix any issues found during verification/peer testing
 - [ ] Full regression: backend tests + frontend tests
