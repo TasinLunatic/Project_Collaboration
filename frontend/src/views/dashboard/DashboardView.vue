@@ -78,10 +78,10 @@ onMounted(load)
       <div class="stat-grid">
         <StatCard label="Projects" :value="stats.totalProjects" icon="Folder" />
         <StatCard label="Total tasks" :value="stats.totalTasks" icon="List" />
-        <StatCard label="Completed" :value="stats.completedTasks" color="#16a34a" icon="CircleCheck" />
-        <StatCard label="In progress" :value="stats.inProgressTasks" color="#d97706" icon="Loading" />
-        <StatCard label="To do" :value="stats.todoTasks" color="#71717a" icon="Tickets" />
-        <StatCard label="Overdue" :value="stats.overdueTasks" color="#dc2626" icon="Clock" />
+        <StatCard label="Completed" :value="stats.completedTasks" color="#067647" icon="CircleCheck" />
+        <StatCard label="In progress" :value="stats.inProgressTasks" color="#b45309" icon="Loading" />
+        <StatCard label="To do" :value="stats.todoTasks" color="#475467" icon="Tickets" />
+        <StatCard label="Overdue" :value="stats.overdueTasks" color="#b42318" icon="Clock" />
       </div>
 
       <div class="dashboard-grid">

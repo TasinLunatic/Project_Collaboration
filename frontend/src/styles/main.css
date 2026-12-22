@@ -1,88 +1,134 @@
 /* ============================================================
-   Design system v2 — "Premium SaaS" (inspired by Linear, Notion, ClickUp)
+   Design system v3 — premium color system
    ============================================================
-   Principles:
-   - hairline borders + layered soft shadows, never heavy outlines
-   - 4px spacing grid, consistent radii (12 cards / 8 controls)
-   - refined neutral palette (zinc) + indigo brand
-   - 150-200ms transitions on all interactive surfaces
-   - light & dark mode via tokens + html.dark
+   Palette (light):
+   - soft white background          #f7f8fb
+   - pure white cards               #ffffff
+   - subtle lavender surfaces       #f3f4fa / #e9ebf4
+   - deep navy typography           #0f172a (slate-900 scale)
+   - elegant indigo brand           #4f46e5 (accent blue #2563eb)
+   - semantic: success #067647 · warning #b45309 · danger #b42318
+     (strong text colors on soft tinted surfaces — contrast-first)
+   Dark mode: same structure, selected tokens (not an automatic flip).
    ============================================================ */
 
 :root {
-  /* surfaces & ink */
-  --bg: #f9fafb;
+  /* ---------- surfaces & ink ---------- */
+  --bg: #f7f8fb;
   --surface: #ffffff;
-  --surface-2: #f4f5f7;
-  --surface-3: #eceef1;
-  --ink: #18181b;
-  --ink-2: #3f3f46;
-  --ink-3: #71717a;
-  --ink-4: #9ca3af;
-  --line: #ecedf1;
-  --line-strong: #e4e4e7;
+  --surface-2: #f3f4fa; /* lavender-tinted hover/soft surface */
+  --surface-3: #e9ebf4;
+  --ink: #0f172a; /* deep navy */
+  --ink-2: #334155;
+  --ink-3: #64748b;
+  --ink-4: #94a3b8;
+  --line: #e5e8f0;
+  --line-strong: #d5dae6;
 
-  /* brand (indigo) */
+  /* ---------- brand: indigo + blue accent ---------- */
   --brand: #4f46e5;
   --brand-strong: #4338ca;
-  --brand-soft: #eef2ff;
+  --brand-soft: #eef0ff; /* lavender */
   --brand-faint: #f6f7ff;
+  --accent: #2563eb;
+  --accent-soft: #e3edff;
 
-  /* status (semantic, always shipped with a label) */
-  --ok: #16a34a;
-  --ok-soft: #dcfce7;
-  --warn: #d97706;
-  --warn-soft: #fef3c7;
-  --danger: #dc2626;
-  --danger-soft: #fee2e2;
-  --info: #2563eb;
-  --info-soft: #dbeafe;
+  /* ---------- semantic (strong text + soft surfaces) ---------- */
+  --ok: #067647;
+  --ok-soft: #e6f4ed;
+  --warn: #b45309;
+  --warn-soft: #fdf0dd;
+  --danger: #b42318;
+  --danger-soft: #fdebe9;
+  --info: #1d4ed8;
+  --info-soft: #e8effd;
 
-  /* geometry & depth */
+  /* ---------- geometry & depth ---------- */
   --radius-card: 12px;
   --radius-control: 8px;
   --radius-pill: 999px;
   --shadow-1: 0 1px 2px rgba(16, 24, 40, 0.04);
   --shadow-2: 0 1px 3px rgba(16, 24, 40, 0.05), 0 10px 28px -8px rgba(16, 24, 40, 0.09);
   --shadow-3: 0 2px 6px rgba(16, 24, 40, 0.06), 0 20px 44px -12px rgba(16, 24, 40, 0.16);
-  --ring: 0 0 0 3px rgba(79, 70, 229, 0.18);
+  --ring: 0 0 0 3px rgba(79, 70, 229, 0.22);
 
-  /* kanban */
-  --kanban-column-bg: #f1f2f5;
+  /* ---------- kanban / avatars ---------- */
+  --kanban-column-bg: #f0f1f7;
   --avatar-bg: #e0e7ff;
   --avatar-text: #4338ca;
 
-  /* charts */
-  --chart-ink: #18181b;
-  --chart-ink-secondary: #71717a;
-  --chart-grid: #ecedf1;
-  --chart-axis: #d4d4d8;
+  /* ---------- charts ---------- */
+  --chart-ink: #0f172a;
+  --chart-ink-secondary: #64748b;
+  --chart-grid: #e5e8f0;
+  --chart-axis: #d5dae6;
   --chart-segment-gap: #ffffff;
 
   --glass: rgba(255, 255, 255, 0.82);
 
-  /* Element Plus mapping */
+  /* ---------- Element Plus mapping ---------- */
   --el-color-primary: #4f46e5;
   --el-color-primary-light-3: #818cf8;
   --el-color-primary-light-5: #a5b4fc;
   --el-color-primary-light-7: #c7d2fe;
   --el-color-primary-light-8: #dbe2fe;
-  --el-color-primary-light-9: #eef2ff;
+  --el-color-primary-light-9: #eef0ff;
   --el-color-primary-dark-2: #4338ca;
+
+  --el-color-success: #067647;
+  --el-color-success-light-3: #58a17f;
+  --el-color-success-light-5: #8cc2ab;
+  --el-color-success-light-7: #c1ddcf;
+  --el-color-success-light-8: #d6e9e0;
+  --el-color-success-light-9: #e6f4ed;
+  --el-color-success-dark-2: #055a37;
+
+  --el-color-warning: #b45309;
+  --el-color-warning-light-3: #c6794a;
+  --el-color-warning-light-5: #d89e77;
+  --el-color-warning-light-7: #e9c4a6;
+  --el-color-warning-light-8: #eed7c1;
+  --el-color-warning-light-9: #fdf0dd;
+  --el-color-warning-dark-2: #8f4207;
+
+  --el-color-danger: #b42318;
+  --el-color-danger-light-3: #c55a51;
+  --el-color-danger-light-5: #d98a83;
+  --el-color-danger-light-7: #eabbb7;
+  --el-color-danger-light-8: #f0d0cd;
+  --el-color-danger-light-9: #fdebe9;
+  --el-color-danger-dark-2: #8e1c13;
+
+  --el-color-error: #b42318;
+  --el-color-error-light-3: #c55a51;
+  --el-color-error-light-5: #d98a83;
+  --el-color-error-light-7: #eabbb7;
+  --el-color-error-light-8: #f0d0cd;
+  --el-color-error-light-9: #fdebe9;
+  --el-color-error-dark-2: #8e1c13;
+
+  --el-color-info: #475467;
+  --el-color-info-light-3: #6d7888;
+  --el-color-info-light-5: #95a0ae;
+  --el-color-info-light-7: #bdc6d0;
+  --el-color-info-light-8: #d0d7df;
+  --el-color-info-light-9: #e6eaef;
+  --el-color-info-dark-2: #39434f;
+
   --el-border-radius-base: 8px;
   --el-border-radius-small: 6px;
-  --el-text-color-primary: #18181b;
-  --el-text-color-regular: #3f3f46;
-  --el-text-color-secondary: #71717a;
-  --el-text-color-placeholder: #9ca3af;
-  --el-border-color: #e4e4e7;
-  --el-border-color-light: #ecedf1;
-  --el-border-color-lighter: #f0f1f4;
-  --el-border-color-extra-light: #f4f5f7;
+  --el-text-color-primary: #0f172a;
+  --el-text-color-regular: #334155;
+  --el-text-color-secondary: #64748b;
+  --el-text-color-placeholder: #94a3b8;
+  --el-border-color: #d5dae6;
+  --el-border-color-light: #e5e8f0;
+  --el-border-color-lighter: #eef0f5;
+  --el-border-color-extra-light: #f3f4fa;
   --el-fill-color-blank: #ffffff;
-  --el-fill-color-light: #f4f5f7;
+  --el-fill-color-light: #f3f4fa;
   --el-bg-color: #ffffff;
-  --el-bg-color-page: #f9fafb;
+  --el-bg-color-page: #f7f8fb;
   --el-bg-color-overlay: #ffffff;
   --el-box-shadow-light: 0 1px 3px rgba(16, 24, 40, 0.06), 0 12px 32px -8px rgba(16, 24, 40, 0.12);
   --el-font-family: -apple-system, "SF Pro Text", "Segoe UI Variable", "Segoe UI",
@@ -95,7 +141,7 @@ html.dark {
 
   --bg: #0e0e11;
   --surface: #17171b;
-  --surface-2: #1f1f25;
+  --surface-2: #1f1f28; /* faint lavender lift */
   --surface-3: #26262e;
   --ink: #f4f4f6;
   --ink-2: #d4d4dc;
@@ -108,10 +154,16 @@ html.dark {
   --brand-strong: #818cf8;
   --brand-soft: rgba(99, 102, 241, 0.16);
   --brand-faint: rgba(99, 102, 241, 0.08);
+  --accent: #60a5fa;
+  --accent-soft: rgba(37, 99, 235, 0.18);
 
+  --ok: #3dd68c;
   --ok-soft: rgba(22, 163, 74, 0.18);
+  --warn: #f5b971;
   --warn-soft: rgba(217, 119, 6, 0.2);
+  --danger: #f97066;
   --danger-soft: rgba(220, 38, 38, 0.2);
+  --info: #60a5fa;
   --info-soft: rgba(37, 99, 235, 0.2);
 
   --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);
@@ -138,6 +190,47 @@ html.dark {
   --el-color-primary-light-8: #b8c3fd;
   --el-color-primary-light-9: #cbd4fd;
   --el-color-primary-dark-2: #4f46e5;
+
+  --el-color-success: #3dd68c;
+  --el-color-success-light-3: #6adfaa;
+  --el-color-success-light-5: #97e8c2;
+  --el-color-success-light-7: #c2f2db;
+  --el-color-success-light-8: #d6f6e7;
+  --el-color-success-light-9: #e9faf3;
+  --el-color-success-dark-2: #31ac70;
+
+  --el-color-warning: #f5b971;
+  --el-color-warning-light-3: #f7c68d;
+  --el-color-warning-light-5: #fad5aa;
+  --el-color-warning-light-7: #fce5c8;
+  --el-color-warning-light-8: #fdedd8;
+  --el-color-warning-light-9: #fef5e9;
+  --el-color-warning-dark-2: #c4945a;
+
+  --el-color-danger: #f97066;
+  --el-color-danger-light-3: #fa8d85;
+  --el-color-danger-light-5: #fcaaa4;
+  --el-color-danger-light-7: #fdc9c4;
+  --el-color-danger-light-8: #fed7d3;
+  --el-color-danger-light-9: #fee8e6;
+  --el-color-danger-dark-2: #c75a52;
+
+  --el-color-error: #f97066;
+  --el-color-error-light-3: #fa8d85;
+  --el-color-error-light-5: #fcaaa4;
+  --el-color-error-light-7: #fdc9c4;
+  --el-color-error-light-8: #fed7d3;
+  --el-color-error-light-9: #fee8e6;
+  --el-color-error-dark-2: #c75a52;
+
+  --el-color-info: #98a2b3;
+  --el-color-info-light-3: #adb5c4;
+  --el-color-info-light-5: #c2c9d4;
+  --el-color-info-light-7: #d8dce4;
+  --el-color-info-light-8: #e4e7ed;
+  --el-color-info-light-9: #f0f2f5;
+  --el-color-info-dark-2: #7a8499;
+
   --el-bg-color-page: #0e0e11;
   --el-box-shadow-light: 0 1px 3px rgba(0, 0, 0, 0.5), 0 12px 32px -8px rgba(0, 0, 0, 0.6);
 }
@@ -221,7 +314,7 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* primary buttons: flat brand + soft shadow (Linear-style, no gradients) */
+/* primary buttons: flat indigo + soft shadow */
 .el-button--primary {
   --el-button-bg-color: var(--brand);
   --el-button-border-color: var(--brand);
@@ -251,7 +344,7 @@ body {
   box-shadow: var(--ring) !important;
 }
 
-/* ---------- badges (status colors always ship WITH a text label) ---------- */
+/* ---------- badges (semantic colors always ship WITH a text label) ---------- */
 .badge {
   display: inline-flex;
   align-items: center;
@@ -269,7 +362,7 @@ body {
   color: var(--danger);
 }
 
-/* ---------- tables (Notion-style hairlines) ---------- */
+/* ---------- tables (hairlines) ---------- */
 .el-table {
   --el-table-border-color: var(--line);
   --el-table-header-bg-color: transparent;

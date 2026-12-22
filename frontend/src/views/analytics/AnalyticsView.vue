@@ -113,10 +113,10 @@ onMounted(async () => {
         <template v-if="statistics">
           <div class="stat-grid">
             <StatCard label="Total tasks" :value="statistics.tasks.total" />
-            <StatCard label="Completed" :value="statistics.tasks.completed" color="#0aac23" />
+            <StatCard label="Completed" :value="statistics.tasks.completed" color="#067647" />
             <StatCard label="In progress" :value="statistics.tasks.inProgress" color="#b45309" />
-            <StatCard label="To do" :value="statistics.tasks.todo" color="#475569" />
-            <StatCard label="Overdue" :value="statistics.tasks.overdue" color="#b91c1c" />
+            <StatCard label="To do" :value="statistics.tasks.todo" color="#475467" />
+            <StatCard label="Overdue" :value="statistics.tasks.overdue" color="#b42318" />
             <StatCard
               label="Completion rate"
               :value="`${statistics.tasks.completionRate}%`"

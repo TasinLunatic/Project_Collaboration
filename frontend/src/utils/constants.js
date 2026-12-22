@@ -7,9 +7,9 @@
 export const KANBAN_COLUMNS = ['TODO', 'IN_PROGRESS', 'COMPLETED']
 
 export const TASK_STATUS_META = {
-  TODO: { label: 'To Do', color: '#64748b', bg: '#f1f5f9' },
-  IN_PROGRESS: { label: 'In Progress', color: '#b45309', bg: '#fef3c7' },
-  COMPLETED: { label: 'Completed', color: '#047857', bg: '#d1fae5' }
+  TODO: { label: 'To Do', color: '#475467', bg: '#eef0f6' },
+  IN_PROGRESS: { label: 'In Progress', color: '#b45309', bg: '#fdf0dd' },
+  COMPLETED: { label: 'Completed', color: '#067647', bg: '#e6f4ed' }
 }
 
 // Chart fill colors (status palette, validated 2026-12-20)
@@ -21,10 +21,10 @@ export const TASK_STATUS_CHART_COLORS = {
 }
 
 export const PRIORITY_META = {
-  LOW: { label: 'Low', color: '#475569', bg: '#f1f5f9' },
-  MEDIUM: { label: 'Medium', color: '#1d4fd6', bg: '#dbe7fc' },
-  HIGH: { label: 'High', color: '#c2410c', bg: '#ffedd5' },
-  URGENT: { label: 'Urgent', color: '#b91c1c', bg: '#fee2e2' }
+  LOW: { label: 'Low', color: '#475467', bg: '#eef0f6' },
+  MEDIUM: { label: 'Medium', color: '#1d4ed8', bg: '#e8effd' },
+  HIGH: { label: 'High', color: '#b45309', bg: '#fdf0dd' },
+  URGENT: { label: 'Urgent', color: '#b42318', bg: '#fdebe9' }
 }
 
 /**
@@ -32,15 +32,15 @@ export const PRIORITY_META = {
  * backend enum values stay ACTIVE / ARCHIVED — presentation-only relabel.
  */
 export const PROJECT_STATUS_META = {
-  ACTIVE: { label: 'Started', color: '#16a34a', bg: '#dcfce7' },
-  COMPLETED: { label: 'Completed', color: '#4f46e5', bg: '#eef2ff' },
-  ARCHIVED: { label: 'On Hold', color: '#71717a', bg: '#f4f5f7' }
+  ACTIVE: { label: 'Started', color: '#067647', bg: '#e6f4ed' },
+  COMPLETED: { label: 'Completed', color: '#4338ca', bg: '#eef0ff' },
+  ARCHIVED: { label: 'On Hold', color: '#475467', bg: '#eef0f6' }
 }
 
 export const ROLE_META = {
-  TEAM_LEADER: { label: 'Team Leader', color: '#5b21b6', bg: '#ede9fe' },
-  MEMBER: { label: 'Member', color: '#1d4fd6', bg: '#dbe7fc' },
-  FACULTY_ADVISOR: { label: 'Faculty Advisor', color: '#0f766e', bg: '#ccfbf1' }
+  TEAM_LEADER: { label: 'Team Leader', color: '#4338ca', bg: '#eef0ff' },
+  MEMBER: { label: 'Member', color: '#1d4ed8', bg: '#e8effd' },
+  FACULTY_ADVISOR: { label: 'Faculty Advisor', color: '#0f766e', bg: '#e0f2f1' }
 }
 
 export const DOCUMENT_CATEGORY_META = {
@@ -86,13 +86,13 @@ export const MAX_UPLOAD_SIZE_BYTES = 10 * 1024 * 1024
  */
 export const CHART_THEME = {
   light: {
-    ink: '#18181b',
-    inkSecondary: '#71717a',
-    grid: '#ecedf1',
-    axis: '#d4d4d8',
+    ink: '#0f172a',
+    inkSecondary: '#64748b',
+    grid: '#e5e8f0',
+    axis: '#d5dae6',
     segmentGap: '#ffffff',
     tooltipBg: '#ffffff',
-    tooltipBorder: '#e4e4e7'
+    tooltipBorder: '#d5dae6'
   },
   dark: {
     ink: '#f4f4f6',

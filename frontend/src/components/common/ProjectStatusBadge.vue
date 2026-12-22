@@ -7,7 +7,7 @@ const props = defineProps({
 })
 
 function meta() {
-  return PROJECT_STATUS_META[props.status] || { label: props.status, color: '#475569', bg: '#f1f5f9' }
+  return PROJECT_STATUS_META[props.status] || { label: props.status, color: '#475467', bg: '#eef0f6' }
 }
 </script>
 

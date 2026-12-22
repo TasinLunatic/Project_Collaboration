@@ -7,7 +7,7 @@ const props = defineProps({
 })
 
 function meta() {
-  return PRIORITY_META[props.priority] || { label: props.priority, color: '#475569', bg: '#f1f5f9' }
+  return PRIORITY_META[props.priority] || { label: props.priority, color: '#475467', bg: '#eef0f6' }
 }
 </script>
 

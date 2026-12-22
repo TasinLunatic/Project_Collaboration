@@ -7,7 +7,7 @@ const props = defineProps({
 })
 
 function meta() {
-  return ROLE_META[props.role] || { label: props.role, color: '#475569', bg: '#f1f5f9' }
+  return ROLE_META[props.role] || { label: props.role, color: '#475467', bg: '#eef0f6' }
 }
 </script>
 

@@ -74,7 +74,7 @@ function isProjectActive(id) {
 }
 
 function statusColor(project) {
-  return (PROJECT_STATUS_META[project.status] || {}).color || '#71717a'
+  return (PROJECT_STATUS_META[project.status] || {}).color || '#475467'
 }
 
 function go(path) {
