@@ -1,12 +1,13 @@
 <script setup>
 import { computed, ref, watch } from 'vue'
-import { avatarUrl } from '@/utils/avatar'
+import { avatarUrl, avatarVersion } from '@/utils/avatar'
 
 /**
  * Avatar with automatic fallback to initials:
  * - loads the profile picture when the user has one (and the viewer may see it),
  * - falls back to the first letter of the name on load error (e.g. no picture),
- * - `version` can be bumped after an upload to force a reload.
+ * - reacts to the GLOBAL avatar version, so an upload anywhere in the app
+ *   makes every avatar retry (and clear its fallback state).
  */
 const props = defineProps({
   name: { type: String, default: '' },
@@ -18,14 +19,16 @@ const props = defineProps({
 const failed = ref(false)
 
 const src = computed(() => {
+  // reactive dependency on the global version: re-evaluates after any upload
+  const global = avatarVersion.value
   if (!props.userId || failed.value) return ''
-  return avatarUrl(props.userId, props.version)
+  return avatarUrl(props.userId, props.version + global)
 })
 
 watch(
-  () => [props.userId, props.version],
+  () => [props.userId, props.version, avatarVersion.value],
   () => {
-    failed.value = false
+    failed.value = false // retry after an upload, a version bump, or a user change
   }
 )
 

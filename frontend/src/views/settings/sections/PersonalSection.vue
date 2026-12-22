@@ -6,14 +6,13 @@ import authService from '@/services/auth.service'
 import UserAvatar from '@/components/common/UserAvatar.vue'
 import { errorMessage } from '@/services/http'
 import { formatDateTime } from '@/utils/dates'
+import { bumpAvatarVersion } from '@/utils/avatar'
 
 const auth = useAuthStore()
 
 const MAX_AVATAR_BYTES = 2 * 1024 * 1024
 const ALLOWED_AVATAR_EXTENSIONS = ['png', 'jpg', 'jpeg']
 
-// bumped after every upload/remove so the avatar reloads with the new picture
-const avatarVersion = ref(0)
 const avatarSaving = ref(false)
 
 const profileForm = reactive({
@@ -124,7 +123,7 @@ async function onAvatarPick(uploadFile) {
     auth.user = { ...auth.user, ...updated }
     localStorage.setItem('kanban_user', JSON.stringify(auth.user))
     Object.assign(profileForm, updated)
-    avatarVersion.value++
+    bumpAvatarVersion() // every avatar in the app reloads (incl. the sidebar)
     ElMessage.success('Profile picture updated')
   } catch (e) {
     ElMessage.error(errorMessage(e, 'Could not upload the picture'))
@@ -149,7 +148,7 @@ async function removeAvatar() {
     auth.user = { ...auth.user, ...updated }
     localStorage.setItem('kanban_user', JSON.stringify(auth.user))
     Object.assign(profileForm, updated)
-    avatarVersion.value++
+    bumpAvatarVersion() // every avatar in the app reloads (back to initials)
     ElMessage.success('Profile picture removed')
   } catch (e) {
     ElMessage.error(errorMessage(e, 'Could not remove the picture'))
@@ -172,7 +171,6 @@ onMounted(async () => {
         :name="profileForm.fullName"
         :user-id="auth.userId"
         :size="88"
-        :version="avatarVersion"
         class="big-avatar"
       />
       <div class="avatar-actions">
