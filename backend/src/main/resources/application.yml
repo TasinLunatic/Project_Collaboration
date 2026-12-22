@@ -3,8 +3,12 @@ spring:
     name: project-kanban-api
   # Local secrets live in backend/.env.properties (gitignored).
   # Copy .env.example.properties -> .env.properties before running.
+  # Both locations are tried so the app works whether it is started from
+  # backend/ (mvn spring-boot:run, java -jar) or from the repository root.
   config:
-    import: optional:file:.env.properties
+    import:
+      - optional:file:.env.properties
+      - optional:file:./backend/.env.properties
   datasource:
     url: ${DB_URL:jdbc:mysql://localhost:3306/project_kanban?createDatabaseIfNotExist=true&serverTimezone=UTC&useSSL=false&allowPublicKeyRetrieval=true}
     username: ${DB_USERNAME:root}
