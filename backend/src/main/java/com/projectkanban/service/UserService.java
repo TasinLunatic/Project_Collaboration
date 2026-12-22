@@ -56,6 +56,9 @@ public class UserService {
         user.setBio(normalize(request.bio()));
         user.setGithubUrl(normalize(request.githubUrl()));
         user.setLinkedinUrl(normalize(request.linkedinUrl()));
+        if (request.showEmail() != null) {
+            user.setShowEmail(request.showEmail());
+        }
         userRepository.save(user);
         return UserMapper.toProfile(user);
     }

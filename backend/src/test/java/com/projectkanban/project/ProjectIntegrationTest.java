@@ -14,8 +14,10 @@ import java.util.HashMap;
 import java.util.Map;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.hamcrest.Matchers.contains;
 import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.hasSize;
+import static org.hamcrest.Matchers.nullValue;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
@@ -443,6 +445,47 @@ class ProjectIntegrationTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(Map.of("role", "MEMBER"))))
                 .andExpect(status().isOk());
+    }
+
+    @Test
+    void privacy_hiddenEmail_isNotExposedInRoster() throws Exception {
+        String leaderToken = register("proj_leader22");
+        long projectId = createProject(leaderToken, "Privacy Project");
+        String memberToken = register("proj_private1", "proj.private1@example.com");
+        addMember(leaderToken, projectId, "proj_private1", "MEMBER");
+
+        // default: email visible to teammates
+        mockMvc.perform(get("/api/v1/projects/" + projectId + "/members")
+                        .header("Authorization", "Bearer " + leaderToken))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[?(@.username=='proj_private1')].email")
+                        .value("proj.private1@example.com"));
+
+        // the member turns email visibility off
+        mockMvc.perform(put("/api/v1/users/me")
+                        .header("Authorization", "Bearer " + memberToken)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(Map.of(
+                                "fullName", "Test User",
+                                "email", "proj.private1@example.com",
+                                "showEmail", false))))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.showEmail").value(false));
+
+        // the leader can no longer see the email in the roster...
+        // (filtered JSON paths return a LIST, hence contains(nullValue()))
+        mockMvc.perform(get("/api/v1/projects/" + projectId + "/members")
+                        .header("Authorization", "Bearer " + leaderToken))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[?(@.username=='proj_private1')].email")
+                        .value(contains(nullValue())));
+
+        // ...but the member themselves always sees their own email
+        mockMvc.perform(get("/api/v1/projects/" + projectId + "/members")
+                        .header("Authorization", "Bearer " + memberToken))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[?(@.username=='proj_private1')].email")
+                        .value("proj.private1@example.com"));
     }
 
     @Test

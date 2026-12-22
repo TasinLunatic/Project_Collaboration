@@ -30,7 +30,7 @@ async function mountAt(path, props = {}) {
       { path: '/projects', component: Dummy },
       { path: '/projects/:id', component: Dummy },
       { path: '/analytics', component: Dummy },
-      { path: '/profile', component: Dummy },
+      { path: '/settings', component: Dummy },
       { path: '/login', component: Dummy }
     ]
   })
@@ -102,5 +102,24 @@ describe('SidebarNav', () => {
     const { wrapper } = await mountAt('/dashboard')
     expect(wrapper.text()).toContain('Alice Rahman')
     expect(wrapper.find('.profile-avatar').exists()).toBe(true)
+  })
+
+  it('clicking the profile chip navigates straight to Settings', async () => {
+    const { wrapper, router } = await mountAt('/dashboard')
+    await wrapper.find('.profile-chip').trigger('click')
+    await flushPromises()
+
+    expect(router.currentRoute.value.path).toBe('/settings')
+    expect(wrapper.emitted('navigate')).toBeTruthy()
+  })
+
+  it('exposes a dedicated log-out button (expanded mode)', async () => {
+    const { wrapper } = await mountAt('/dashboard')
+    expect(wrapper.find('.logout-btn').exists()).toBe(true)
+  })
+
+  it('hides the log-out button in collapsed mode', async () => {
+    const { wrapper } = await mountAt('/dashboard', { collapsed: true })
+    expect(wrapper.find('.logout-btn').exists()).toBe(false)
   })
 })

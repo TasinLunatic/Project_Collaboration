@@ -46,7 +46,7 @@ public class ProjectMemberService {
     public List<MemberDto> list(Long projectId, Long userId) {
         permissionService.requireParticipant(projectId, userId);
         return memberRepository.findByProjectId(projectId).stream()
-                .map(MemberMapper::toDto)
+                .map(membership -> MemberMapper.toDto(membership, userId))
                 .toList();
     }
 
@@ -76,7 +76,7 @@ public class ProjectMemberService {
         membership.setRole(request.role());
         memberRepository.save(membership);
 
-        return MemberMapper.toDto(membership);
+        return MemberMapper.toDto(membership, userId);
     }
 
     /**
@@ -99,7 +99,7 @@ public class ProjectMemberService {
 
         membership.setRole(request.role());
         memberRepository.save(membership);
-        return MemberMapper.toDto(membership);
+        return MemberMapper.toDto(membership, userId);
     }
 
     @Transactional

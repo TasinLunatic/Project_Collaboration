@@ -84,6 +84,16 @@ Last updated: 2026-12-20
 - [✓] Frontend port moved to http://localhost:3001 (+ CORS verified)
 - [✓] Impact analysis documented in docs/requirements/CHANGE_REQUEST.md
 
+## Change Request 3 (2026-12-22) — Settings page & privacy
+- [✓] Fixed sidebar profile chip click (plain button → navigates directly, no dropdown/tooltip wrappers)
+- [✓] Settings page with tabs: Personal / Privacy / Security / Help
+- [✓] Personal: identity card + full details form (moved from Profile page)
+- [✓] Privacy: email-visibility toggle — REAL backend enforcement (users.show_email, roster filtering, own email always visible) + data & privacy notes
+- [✓] Security: password change + session info + logout
+- [✓] Help: per-project advisor contacts, how-to FAQ, troubleshooting guide
+- [✓] Dedicated logout button in the sidebar profile section
+- [✓] Backend tests 91/91 · Frontend tests 28/28 · live MySQL migration + E2E verified
+
 ## Day 9 — Bug fixing & final verification
 - [ ] Fix any issues found during verification/peer testing
 - [ ] Full regression: backend tests + frontend tests

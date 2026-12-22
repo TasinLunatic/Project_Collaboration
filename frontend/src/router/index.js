@@ -61,16 +61,21 @@ const routes = [
         meta: { title: 'Analytics' }
       },
       {
+        path: 'settings',
+        name: 'settings',
+        component: () => import('@/views/settings/SettingsView.vue'),
+        meta: { title: 'Settings' }
+      },
+      {
+        // legacy route kept so old bookmarks land on the Settings page
+        path: 'profile',
+        redirect: { name: 'settings' }
+      },
+      {
         path: 'documents/:id',
         name: 'document-detail',
         component: () => import('@/views/documents/DocumentDetailView.vue'),
         meta: { title: 'Document' }
-      },
-      {
-        path: 'profile',
-        name: 'profile',
-        component: () => import('@/views/profile/ProfileView.vue'),
-        meta: { title: 'Profile' }
       }
     ]
   },

@@ -58,6 +58,7 @@ public class AuthService {
         user.setFullName(request.fullName().trim());
         user.setUsername(request.username().trim());
         user.setEmail(request.email().trim().toLowerCase());
+        user.setShowEmail(true); // privacy default: email visible in rosters
         // BCrypt: the hash is the only thing ever stored or returned.
         user.setPasswordHash(passwordEncoder.encode(request.password()));
         userRepository.save(user);

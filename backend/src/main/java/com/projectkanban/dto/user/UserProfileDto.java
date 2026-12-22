@@ -15,5 +15,6 @@ public record UserProfileDto(
         String bio,
         String githubUrl,
         String linkedinUrl,
+        Boolean showEmail,
         LocalDateTime createdAt) {
 }

@@ -28,6 +28,7 @@ CREATE TABLE IF NOT EXISTS users (
   bio           TEXT          NULL,
   github_url    VARCHAR(255)  NULL,
   linkedin_url  VARCHAR(255)  NULL,
+  show_email    TINYINT(1)    NOT NULL DEFAULT 1,
   created_at    DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at    DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (id),

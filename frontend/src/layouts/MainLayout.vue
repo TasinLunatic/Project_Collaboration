@@ -32,7 +32,7 @@ const breadcrumbs = computed(() => {
     'project-detail': ['My Projects', 'Project'],
     'document-detail': ['My Projects', 'Documents'],
     analytics: ['Analytics'],
-    profile: ['Profile']
+    settings: ['Settings']
   }
   return map[route.name] || []
 })

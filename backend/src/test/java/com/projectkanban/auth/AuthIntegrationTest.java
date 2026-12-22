@@ -316,11 +316,13 @@ class AuthIntegrationTest {
                                 "location", "Dhaka, Bangladesh",
                                 "bio", "Building collaborative tools for course projects.",
                                 "githubUrl", "https://github.com/extended-user",
-                                "linkedinUrl", "https://linkedin.com/in/extended-user"))))
+                                "linkedinUrl", "https://linkedin.com/in/extended-user",
+                                "showEmail", false))))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.jobTitle").value("Student / Frontend Developer"))
                 .andExpect(jsonPath("$.department").value("Computer Science"))
-                .andExpect(jsonPath("$.githubUrl").value("https://github.com/extended-user"));
+                .andExpect(jsonPath("$.githubUrl").value("https://github.com/extended-user"))
+                .andExpect(jsonPath("$.showEmail").value(false));
 
         // persisted — a fresh GET returns the same data
         mockMvc.perform(get("/api/v1/users/me")
@@ -345,7 +347,9 @@ class AuthIntegrationTest {
                                 "linkedinUrl", ""))))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.phone").value(nullValue()))
-                .andExpect(jsonPath("$.bio").value(nullValue()));
+                .andExpect(jsonPath("$.bio").value(nullValue()))
+                // showEmail was omitted -> the privacy setting is preserved
+                .andExpect(jsonPath("$.showEmail").value(false));
     }
 
     @Test

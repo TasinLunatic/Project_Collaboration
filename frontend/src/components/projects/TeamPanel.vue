@@ -147,6 +147,12 @@ async function removeMember(member) {
             </div>
           </template>
         </el-table-column>
+        <el-table-column label="Email" min-width="200">
+          <template #default="{ row }">
+            <span v-if="row.email">{{ row.email }}</span>
+            <span v-else class="text-secondary">Hidden by privacy setting</span>
+          </template>
+        </el-table-column>
         <el-table-column label="Role" min-width="170">
           <template #default="{ row }">
             <el-select

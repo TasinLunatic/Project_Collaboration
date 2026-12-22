@@ -7,7 +7,6 @@ import {
   FolderKanban,
   ChartColumn,
   LogOut,
-  UserRound,
   Plus,
   KanbanSquare
 } from 'lucide-vue-next'
@@ -21,7 +20,9 @@ import { PROJECT_STATUS_META } from '@/utils/constants'
  * - Lucide icons, active pills, hover micro-animations
  * - collapsible to an icon rail (width animates; labels fade via v-if)
  * - live project shortcuts with status dots
- * - profile section with dropdown at the bottom
+ * - profile section: click navigates straight to Settings (plain button —
+ *   no dropdown/tooltip wrappers that can swallow the click), plus a
+ *   dedicated log-out button
  * Shared by the desktop aside and the mobile drawer.
  */
 const props = defineProps({
@@ -90,14 +91,6 @@ async function logout() {
   ElMessage.success('Logged out')
   emit('navigate')
   router.push({ name: 'login' })
-}
-
-function onProfileCommand(command) {
-  if (command === 'profile') {
-    go('/profile')
-  } else if (command === 'logout') {
-    logout()
-  }
 }
 </script>
 
@@ -173,31 +166,26 @@ function onProfileCommand(command) {
       </div>
     </nav>
 
-    <!-- profile section -->
+    <!-- profile section: plain button -> Settings (click reliability over wrappers) -->
     <div class="profile">
-      <el-dropdown trigger="click" placement="top-start" @command="onProfileCommand">
-        <el-tooltip :content="auth.fullName" placement="right" :disabled="!collapsed" :show-after="300">
-          <button class="profile-chip">
-            <el-avatar :size="30" class="profile-avatar">{{ (auth.fullName || '?')[0] }}</el-avatar>
-            <span v-if="!collapsed" class="profile-meta">
-              <span class="profile-name">{{ auth.fullName }}</span>
-              <span class="profile-sub">View profile</span>
-            </span>
+      <div class="profile-row">
+        <button
+          class="profile-chip"
+          :title="collapsed ? auth.fullName : undefined"
+          @click="go('/settings')"
+        >
+          <el-avatar :size="30" class="profile-avatar">{{ (auth.fullName || '?')[0] }}</el-avatar>
+          <span v-if="!collapsed" class="profile-meta">
+            <span class="profile-name">{{ auth.fullName }}</span>
+            <span class="profile-sub">Settings & profile</span>
+          </span>
+        </button>
+        <el-tooltip v-if="!collapsed" content="Log out" placement="top" :show-after="300">
+          <button class="logout-btn" aria-label="Log out" @click="logout">
+            <LogOut :size="15" :stroke-width="1.9" />
           </button>
         </el-tooltip>
-        <template #dropdown>
-          <el-dropdown-menu>
-            <el-dropdown-item command="profile">
-              <UserRound :size="14" class="dd-icon" />
-              Profile
-            </el-dropdown-item>
-            <el-dropdown-item command="logout" divided>
-              <LogOut :size="14" class="dd-icon" />
-              Log out
-            </el-dropdown-item>
-          </el-dropdown-menu>
-        </template>
-      </el-dropdown>
+      </div>
       <div v-if="!collapsed" class="version-caption">KanbanFlow · v1.0</div>
     </div>
   </div>
@@ -392,11 +380,17 @@ function onProfileCommand(command) {
   margin-top: 4px;
   padding-top: 4px;
 }
+.profile-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
 .profile-chip {
   display: flex;
   align-items: center;
   gap: 9px;
-  width: 100%;
+  flex: 1;
+  min-width: 0;
   padding: 6px 8px;
   border: none;
   background: transparent;
@@ -436,14 +430,28 @@ function onProfileCommand(command) {
   font-size: 11px;
   color: var(--ink-4);
 }
+.logout-btn {
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink-4);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.logout-btn:hover {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
 .version-caption {
   font-size: 10.5px;
   color: var(--ink-4);
   padding: 0 8px;
   white-space: nowrap;
-}
-.dd-icon {
-  margin-right: 8px;
-  vertical-align: -2px;
 }
 </style>

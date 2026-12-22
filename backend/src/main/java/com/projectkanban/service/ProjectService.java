@@ -193,14 +193,15 @@ public class ProjectService {
                 .findFirst()
                 .orElseThrow(() -> new NotFoundException("Project not found"));
 
-        List<MemberDto> memberDtos = members.stream().map(MemberMapper::toDto).toList();
+        List<MemberDto> memberDtos = members.stream()
+                .map(m -> MemberMapper.toDto(m, userId)).toList();
         MemberDto leader = members.stream()
                 .filter(m -> m.getRole() == ProjectRole.TEAM_LEADER)
-                .map(MemberMapper::toDto)
+                .map(m -> MemberMapper.toDto(m, userId))
                 .findFirst().orElse(null);
         List<MemberDto> advisors = members.stream()
                 .filter(m -> m.getRole() == ProjectRole.FACULTY_ADVISOR)
-                .map(MemberMapper::toDto)
+                .map(m -> MemberMapper.toDto(m, userId))
                 .toList();
 
         return ProjectMapper.toResponse(project, UserMapper.toSummary(project.getCreatedBy()),

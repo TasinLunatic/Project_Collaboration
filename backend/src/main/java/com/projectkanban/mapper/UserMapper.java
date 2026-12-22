@@ -22,7 +22,7 @@ public final class UserMapper {
         return new UserProfileDto(user.getId(), user.getUsername(), user.getFullName(),
                 user.getEmail(), user.getPhone(), user.getJobTitle(), user.getDepartment(),
                 user.getLocation(), user.getBio(), user.getGithubUrl(), user.getLinkedinUrl(),
-                user.getCreatedAt());
+                user.getShowEmail(), user.getCreatedAt());
     }
 
     public static UserSearchDto toSearch(User user) {

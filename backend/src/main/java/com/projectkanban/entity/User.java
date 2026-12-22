@@ -60,6 +60,10 @@ public class User {
     @Column(name = "linkedin_url", length = 255)
     private String linkedinUrl;
 
+    /** Privacy (Change Request 3): may teammates see my email in rosters? */
+    @Column(name = "show_email", nullable = false)
+    private Boolean showEmail = Boolean.TRUE;
+
     /** BCrypt hash only — plaintext passwords are never stored. */
     @Column(name = "password_hash", nullable = false, length = 100)
     private String passwordHash;

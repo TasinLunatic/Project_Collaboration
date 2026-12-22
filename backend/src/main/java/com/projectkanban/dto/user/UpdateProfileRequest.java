@@ -41,5 +41,8 @@ public record UpdateProfileRequest(
 
         @Pattern(regexp = "^$|^https?://.+",
                 message = "LinkedIn URL must be a valid http(s) link")
-        String linkedinUrl) {
+        String linkedinUrl,
+
+        /** Optional: when absent, the current value is kept. */
+        Boolean showEmail) {
 }
