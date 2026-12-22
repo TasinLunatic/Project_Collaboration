@@ -64,6 +64,10 @@ public class User {
     @Column(name = "show_email", nullable = false)
     private Boolean showEmail = Boolean.TRUE;
 
+    /** Profile picture (Change Request 4): storage path under uploads/avatars. */
+    @Column(name = "avatar_path", length = 255)
+    private String avatarPath;
+
     /** BCrypt hash only — plaintext passwords are never stored. */
     @Column(name = "password_hash", nullable = false, length = 100)
     private String passwordHash;

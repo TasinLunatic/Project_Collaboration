@@ -11,8 +11,13 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Size;
+import org.springframework.core.io.Resource;
+import org.springframework.http.CacheControl;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.util.List;
 
@@ -57,5 +62,32 @@ public class UserController {
             @RequestParam @Size(min = 2, max = 50,
                     message = "Search query must be 2-50 characters") String q) {
         return userService.searchUsers(q);
+    }
+
+    @PostMapping(value = "/me/avatar", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    @Operation(summary = "Upload or replace my profile picture (PNG/JPG, max 2 MB)")
+    public UserProfileDto uploadAvatar(@RequestParam("file") MultipartFile file) {
+        return userService.uploadAvatar(SecurityUtils.currentUserId(), file);
+    }
+
+    @DeleteMapping("/me/avatar")
+    @Operation(summary = "Remove my profile picture")
+    public UserProfileDto deleteAvatar() {
+        return userService.deleteAvatar(SecurityUtils.currentUserId());
+    }
+
+    /**
+     * Profile picture, visible only to project-mates (and the user
+     * themselves); no-store so replaced pictures never show stale.
+     */
+    @GetMapping("/{userId}/avatar")
+    @Operation(summary = "A user's profile picture (project-mates only)")
+    public ResponseEntity<Resource> avatar(@PathVariable Long userId) {
+        UserService.AvatarResult result =
+                userService.getAvatar(userId, SecurityUtils.currentUserId());
+        return ResponseEntity.ok()
+                .contentType(MediaType.parseMediaType(result.contentType()))
+                .cacheControl(CacheControl.noStore())
+                .body(result.resource());
     }
 }

@@ -1,12 +1,20 @@
 <script setup>
 import { computed, onMounted, reactive, ref } from 'vue'
-import { ElMessage } from 'element-plus'
+import { ElMessage, ElMessageBox } from 'element-plus'
 import { useAuthStore } from '@/stores/auth'
 import authService from '@/services/auth.service'
+import UserAvatar from '@/components/common/UserAvatar.vue'
 import { errorMessage } from '@/services/http'
 import { formatDateTime } from '@/utils/dates'
 
 const auth = useAuthStore()
+
+const MAX_AVATAR_BYTES = 2 * 1024 * 1024
+const ALLOWED_AVATAR_EXTENSIONS = ['png', 'jpg', 'jpeg']
+
+// bumped after every upload/remove so the avatar reloads with the new picture
+const avatarVersion = ref(0)
+const avatarSaving = ref(false)
 
 const profileForm = reactive({
   fullName: '',
@@ -96,6 +104,60 @@ async function save() {
   }
 }
 
+function beforeAvatarUpload(file) {
+  const ext = (file.name.split('.').pop() || '').toLowerCase()
+  if (!ALLOWED_AVATAR_EXTENSIONS.includes(ext)) {
+    ElMessage.error('Profile picture must be a PNG, JPG or JPEG')
+    return false
+  }
+  if (file.size > MAX_AVATAR_BYTES) {
+    ElMessage.error('Profile picture must be at most 2 MB')
+    return false
+  }
+  return true
+}
+
+async function onAvatarPick(uploadFile) {
+  avatarSaving.value = true
+  try {
+    const updated = await authService.uploadAvatar(uploadFile.raw)
+    auth.user = { ...auth.user, ...updated }
+    localStorage.setItem('kanban_user', JSON.stringify(auth.user))
+    Object.assign(profileForm, updated)
+    avatarVersion.value++
+    ElMessage.success('Profile picture updated')
+  } catch (e) {
+    ElMessage.error(errorMessage(e, 'Could not upload the picture'))
+  } finally {
+    avatarSaving.value = false
+  }
+}
+
+async function removeAvatar() {
+  try {
+    await ElMessageBox.confirm('Remove your profile picture?', 'Remove picture', {
+      type: 'warning',
+      confirmButtonText: 'Remove',
+      confirmButtonClass: 'el-button--danger'
+    })
+  } catch {
+    return
+  }
+  avatarSaving.value = true
+  try {
+    const updated = await authService.deleteAvatar()
+    auth.user = { ...auth.user, ...updated }
+    localStorage.setItem('kanban_user', JSON.stringify(auth.user))
+    Object.assign(profileForm, updated)
+    avatarVersion.value++
+    ElMessage.success('Profile picture removed')
+  } catch (e) {
+    ElMessage.error(errorMessage(e, 'Could not remove the picture'))
+  } finally {
+    avatarSaving.value = false
+  }
+}
+
 onMounted(async () => {
   await auth.fetchProfile().catch(() => {})
   Object.assign(profileForm, auth.user || {})
@@ -106,7 +168,35 @@ onMounted(async () => {
   <div class="personal-grid">
     <!-- identity card -->
     <div class="page-card identity-card">
-      <el-avatar :size="88" class="big-avatar">{{ initials }}</el-avatar>
+      <UserAvatar
+        :name="profileForm.fullName"
+        :user-id="auth.userId"
+        :size="88"
+        :version="avatarVersion"
+        class="big-avatar"
+      />
+      <div class="avatar-actions">
+        <el-upload
+          :auto-upload="false"
+          :show-file-list="false"
+          accept=".png,.jpg,.jpeg"
+          :before-upload="beforeAvatarUpload"
+          :on-change="onAvatarPick"
+          :disabled="avatarSaving"
+        >
+          <el-button size="small" :loading="avatarSaving">Upload picture</el-button>
+        </el-upload>
+        <el-button
+          v-if="profileForm.avatarPath"
+          size="small"
+          text
+          type="danger"
+          :disabled="avatarSaving"
+          @click="removeAvatar"
+        >
+          Remove
+        </el-button>
+      </div>
       <h2 class="identity-name">{{ profileForm.fullName || 'Your name' }}</h2>
       <div class="text-secondary">@{{ profileForm.username }}</div>
       <p v-if="profileForm.bio" class="identity-bio">{{ profileForm.bio }}</p>
@@ -223,6 +313,14 @@ onMounted(async () => {
   color: #fff;
   font-size: 30px;
   font-weight: 700;
+}
+.avatar-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 2px;
+  flex-wrap: wrap;
 }
 .identity-name {
   margin: 10px 0 0;

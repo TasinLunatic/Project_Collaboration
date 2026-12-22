@@ -13,6 +13,7 @@ import {
 import { useAuthStore } from '@/stores/auth'
 import authService from '@/services/auth.service'
 import projectService from '@/services/project.service'
+import UserAvatar from '@/components/common/UserAvatar.vue'
 import { PROJECT_STATUS_META } from '@/utils/constants'
 
 /**
@@ -174,7 +175,12 @@ async function logout() {
           :title="collapsed ? auth.fullName : undefined"
           @click="go('/settings')"
         >
-          <el-avatar :size="30" class="profile-avatar">{{ (auth.fullName || '?')[0] }}</el-avatar>
+          <UserAvatar
+            :name="auth.fullName"
+            :user-id="auth.userId"
+            :size="30"
+            class="profile-avatar"
+          />
           <span v-if="!collapsed" class="profile-meta">
             <span class="profile-name">{{ auth.fullName }}</span>
             <span class="profile-sub">Settings & profile</span>

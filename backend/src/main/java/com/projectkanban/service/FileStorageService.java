@@ -16,6 +16,7 @@ import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
@@ -36,13 +37,18 @@ public class FileStorageService {
 
     private static final Logger log = LoggerFactory.getLogger(FileStorageService.class);
 
+    /** Profile pictures: images only (kept separate from project documents). */
+    private static final Set<String> AVATAR_EXTENSIONS = Set.of("png", "jpg", "jpeg");
+
     private final Path storageRoot;
     private final long maxSizeBytes;
     private final Set<String> allowedExtensions;
+    private final long maxAvatarSizeBytes;
 
     public FileStorageService(@Value("${app.file-storage-path}") String storagePath,
                               @Value("${app.upload.max-size-bytes}") long maxSizeBytes,
-                              @Value("${app.upload.allowed-extensions}") String allowedExtensions) {
+                              @Value("${app.upload.allowed-extensions}") String allowedExtensions,
+                              @Value("${app.upload.max-avatar-size-bytes:2097152}") long maxAvatarSizeBytes) {
         this.storageRoot = Paths.get(storagePath).toAbsolutePath().normalize();
         this.maxSizeBytes = maxSizeBytes;
         this.allowedExtensions = Stream.of(allowedExtensions.split(","))
@@ -50,6 +56,7 @@ public class FileStorageService {
                 .filter(s -> !s.isEmpty())
                 .map(String::toLowerCase)
                 .collect(Collectors.toSet());
+        this.maxAvatarSizeBytes = maxAvatarSizeBytes;
     }
 
     public Path getStorageRoot() {
@@ -103,6 +110,41 @@ public class FileStorageService {
             throw new NotFoundException("Stored file not found");
         }
         return new FileSystemResource(path);
+    }
+
+    /**
+     * Stores (or replaces) a user's profile picture under
+     * {root}/avatars/{userId}.{ext} — the fixed name means uploading a new
+     * picture replaces the old file atomically.
+     */
+    public StoredFile validateAndStoreAvatar(Long userId, MultipartFile file) {
+        if (file == null || file.isEmpty()) {
+            throw new BadRequestException("Uploaded image is empty");
+        }
+        String originalFilename = sanitizeOriginalName(file.getOriginalFilename());
+        String extension = extensionOf(originalFilename);
+        if (!AVATAR_EXTENSIONS.contains(extension)) {
+            throw new BadRequestException(
+                    "Profile picture must be a PNG, JPG or JPEG image");
+        }
+        if (file.getSize() > maxAvatarSizeBytes) {
+            throw new BadRequestException("Profile picture exceeds the maximum size of "
+                    + formatLimit(maxAvatarSizeBytes));
+        }
+
+        String storedFilename = userId + "." + extension;
+        Path directory = storageRoot.resolve("avatars");
+        try {
+            Files.createDirectories(directory);
+            Path target = directory.resolve(storedFilename).normalize();
+            try (InputStream in = file.getInputStream()) {
+                Files.copy(in, target, StandardCopyOption.REPLACE_EXISTING);
+            }
+            return new StoredFile(originalFilename, storedFilename,
+                    "avatars/" + storedFilename, file.getSize(), extension);
+        } catch (IOException e) {
+            throw new IllegalStateException("Could not store the profile picture", e);
+        }
     }
 
     /** Deletes one physical file (best effort — metadata cleanup happens in the service). */

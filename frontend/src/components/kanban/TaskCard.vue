@@ -1,5 +1,6 @@
 <script setup>
 import OverdueBadge from '@/components/common/OverdueBadge.vue'
+import UserAvatar from '@/components/common/UserAvatar.vue'
 import { PRIORITY_META } from '@/utils/constants'
 import { formatDate } from '@/utils/dates'
 
@@ -25,7 +26,12 @@ function priorityMeta() {
         {{ priorityMeta().label }}
       </span>
       <span class="assignee">
-        <el-avatar :size="18" class="avatar">{{ (task.assignedTo?.fullName || '?')[0] }}</el-avatar>
+        <UserAvatar
+          :name="task.assignedTo?.fullName || ''"
+          :user-id="task.assignedTo?.id"
+          :size="18"
+          class="avatar"
+        />
         {{ task.assignedTo ? task.assignedTo.fullName : 'Unassigned' }}
       </span>
     </div>

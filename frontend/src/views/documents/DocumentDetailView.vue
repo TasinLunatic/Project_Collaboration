@@ -3,6 +3,7 @@ import { computed, onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import EmptyState from '@/components/common/EmptyState.vue'
+import UserAvatar from '@/components/common/UserAvatar.vue'
 import documentService from '@/services/document.service'
 import projectService from '@/services/project.service'
 import { errorMessage } from '@/services/http'
@@ -154,7 +155,12 @@ onMounted(load)
             <div v-if="feedback.length" class="thread">
               <div v-for="item in feedback" :key="item.id" class="comment">
                 <div class="comment-head">
-                  <el-avatar :size="26" class="avatar">{{ (item.advisor?.fullName || '?')[0] }}</el-avatar>
+                  <UserAvatar
+                    :name="item.advisor?.fullName || ''"
+                    :user-id="item.advisor?.id"
+                    :size="26"
+                    class="avatar"
+                  />
                   <div>
                     <div class="comment-author">{{ item.advisor?.fullName }}</div>
                     <div class="comment-date">{{ formatDateTime(item.createdAt) }}</div>

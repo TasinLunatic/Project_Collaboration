@@ -9,10 +9,14 @@ import com.projectkanban.exception.BadRequestException;
 import com.projectkanban.exception.ConflictException;
 import com.projectkanban.exception.NotFoundException;
 import com.projectkanban.mapper.UserMapper;
+import com.projectkanban.repository.ProjectMemberRepository;
 import com.projectkanban.repository.UserRepository;
+import com.projectkanban.util.MimeTypes;
+import org.springframework.core.io.Resource;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.util.List;
 
@@ -25,10 +29,17 @@ public class UserService {
 
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
+    private final ProjectMemberRepository memberRepository;
+    private final FileStorageService fileStorageService;
 
-    public UserService(UserRepository userRepository, PasswordEncoder passwordEncoder) {
+    public UserService(UserRepository userRepository,
+                       PasswordEncoder passwordEncoder,
+                       ProjectMemberRepository memberRepository,
+                       FileStorageService fileStorageService) {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
+        this.memberRepository = memberRepository;
+        this.fileStorageService = fileStorageService;
     }
 
     @Transactional(readOnly = true)
@@ -95,6 +106,67 @@ public class UserService {
         return userRepository
                 .findTop10ByUsernameContainingIgnoreCaseOrFullNameContainingIgnoreCase(q, q)
                 .stream().map(UserMapper::toSearch).toList();
+    }
+
+    /**
+     * Stores (or replaces) the user's profile picture. The previous file is
+     * deleted when the extension (and therefore the file) changes.
+     */
+    @Transactional
+    public UserProfileDto uploadAvatar(Long userId, MultipartFile file) {
+        User user = requireUser(userId);
+
+        FileStorageService.StoredFile stored =
+                fileStorageService.validateAndStoreAvatar(userId, file);
+
+        if (user.getAvatarPath() != null
+                && !user.getAvatarPath().equals(stored.storagePath())) {
+            fileStorageService.delete(user.getAvatarPath());
+        }
+        user.setAvatarPath(stored.storagePath());
+        userRepository.save(user);
+
+        return UserMapper.toProfile(user);
+    }
+
+    /** Removes the profile picture (file + metadata). */
+    @Transactional
+    public UserProfileDto deleteAvatar(Long userId) {
+        User user = requireUser(userId);
+        if (user.getAvatarPath() != null) {
+            fileStorageService.delete(user.getAvatarPath());
+            user.setAvatarPath(null);
+            userRepository.save(user);
+        }
+        return UserMapper.toProfile(user);
+    }
+
+    /**
+     * Serves a user's profile picture. Privacy rule: only the user themselves
+     * or someone who shares at least one project with them may see it —
+     * everyone else gets 404 (no information leak).
+     */
+    @Transactional(readOnly = true)
+    public AvatarResult getAvatar(Long targetUserId, Long viewerId) {
+        User target = userRepository.findById(targetUserId)
+                .orElseThrow(() -> new NotFoundException("Avatar not found"));
+
+        boolean self = target.getId().equals(viewerId);
+        if (!self && !memberRepository.shareProject(viewerId, targetUserId)) {
+            throw new NotFoundException("Avatar not found");
+        }
+        if (target.getAvatarPath() == null) {
+            throw new NotFoundException("Avatar not found");
+        }
+
+        String extension = target.getAvatarPath().substring(
+                target.getAvatarPath().lastIndexOf('.') + 1).toLowerCase();
+        return new AvatarResult(fileStorageService.load(target.getAvatarPath()),
+                MimeTypes.forExtension(extension));
+    }
+
+    /** Internal result handed to the controller for the HTTP response. */
+    public record AvatarResult(Resource resource, String contentType) {
     }
 
     private User requireUser(Long userId) {

@@ -10,6 +10,7 @@ import DocumentCenterPanel from '@/components/documents/DocumentCenterPanel.vue'
 import AnalyticsView from '@/views/analytics/AnalyticsView.vue'
 import ProjectStatusBadge from '@/components/common/ProjectStatusBadge.vue'
 import RoleBadge from '@/components/common/RoleBadge.vue'
+import UserAvatar from '@/components/common/UserAvatar.vue'
 import EmptyState from '@/components/common/EmptyState.vue'
 import { errorMessage } from '@/services/http'
 import { formatDate } from '@/utils/dates'
@@ -148,7 +149,7 @@ onMounted(load)
 
               <div class="member-chips">
                 <div v-for="m in project.members" :key="m.id" class="member-chip">
-                  <el-avatar :size="30" class="avatar">{{ (m.fullName || '?')[0] }}</el-avatar>
+                  <UserAvatar :name="m.fullName" :user-id="m.userId" :size="30" class="avatar" />
                   <div>
                     <div class="chip-name">{{ m.fullName }}</div>
                     <RoleBadge :role="m.role" />

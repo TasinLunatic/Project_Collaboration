@@ -2,6 +2,7 @@
 import { ref } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import RoleBadge from '@/components/common/RoleBadge.vue'
+import UserAvatar from '@/components/common/UserAvatar.vue'
 import projectService from '@/services/project.service'
 import authService from '@/services/auth.service'
 import { errorMessage } from '@/services/http'
@@ -139,7 +140,7 @@ async function removeMember(member) {
         <el-table-column label="Member" min-width="200">
           <template #default="{ row }">
             <div class="member-cell">
-              <el-avatar :size="28" class="avatar">{{ (row.fullName || '?')[0] }}</el-avatar>
+              <UserAvatar :name="row.fullName" :user-id="row.userId" :size="28" class="avatar" />
               <div>
                 <div>{{ row.fullName }}</div>
                 <div class="text-secondary">@{{ row.username }}</div>

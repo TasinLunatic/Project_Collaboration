@@ -3,6 +3,8 @@ package com.projectkanban.repository;
 import com.projectkanban.entity.ProjectMember;
 import com.projectkanban.entity.ProjectRole;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 
 import java.util.List;
 import java.util.Optional;
@@ -31,4 +33,13 @@ public interface ProjectMemberRepository extends JpaRepository<ProjectMember, Lo
 
     /** Project-creation rule: does the user lead at least one project? */
     boolean existsByUserIdAndRole(Long userId, ProjectRole role);
+
+    /** Avatar privacy: do the viewer and the target share at least one project? */
+    @Query("""
+            select count(m2) > 0 from ProjectMember m1, ProjectMember m2
+            where m1.user.id = :viewerId
+              and m2.user.id = :targetId
+              and m1.project.id = m2.project.id
+            """)
+    boolean shareProject(@Param("viewerId") Long viewerId, @Param("targetId") Long targetId);
 }

@@ -94,6 +94,12 @@ Last updated: 2026-12-20
 - [✓] Dedicated logout button in the sidebar profile section
 - [✓] Backend tests 91/91 · Frontend tests 28/28 · live MySQL migration + E2E verified
 
+## Change Request 4 (2026-12-22) — Profile pictures
+- [✓] Avatar upload in Settings → Personal (PNG/JPG/JPEG, max 2 MB, replace/remove)
+- [✓] Backend: users.avatar_path + migration 004, authorized serving (self or project-mates only, 404 otherwise, Cache-Control no-store)
+- [✓] UserAvatar component with initials fallback wired app-wide (sidebar, team, kanban, project members, feedback, settings)
+- [✓] Backend tests 95/95 · Frontend tests 38/38 · live MySQL E2E verified
+
 ## Day 9 — Bug fixing & final verification
 - [ ] Fix any issues found during verification/peer testing
 - [ ] Full regression: backend tests + frontend tests

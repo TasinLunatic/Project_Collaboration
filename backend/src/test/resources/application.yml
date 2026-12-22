@@ -29,6 +29,7 @@ app:
     # small limit on purpose: the "file too large" test uploads a 3 KB file
     max-size-bytes: 2048
     allowed-extensions: pdf,doc,docx,xls,xlsx,ppt,pptx,txt,md,zip,png,jpg,jpeg
+    max-avatar-size-bytes: 2048
 
 springdoc:
   api-docs:
