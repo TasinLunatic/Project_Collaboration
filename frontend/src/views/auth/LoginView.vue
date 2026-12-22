@@ -97,66 +97,66 @@ async function submit() {
   justify-content: center;
   padding: 24px;
   background:
-    radial-gradient(900px 480px at 88% -12%, rgba(99, 102, 241, 0.28), transparent 62%),
-    radial-gradient(760px 420px at -8% 108%, rgba(56, 189, 248, 0.2), transparent 60%),
-    var(--app-bg);
+    radial-gradient(1000px 520px at 85% -12%, rgba(99, 102, 241, 0.1), transparent 60%),
+    radial-gradient(820px 440px at -8% 110%, rgba(56, 189, 248, 0.07), transparent 58%),
+    var(--bg);
 }
 .auth-card {
   width: 100%;
   max-width: 420px;
-  background: var(--glass);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid var(--app-border);
-  border-radius: 18px;
-  box-shadow: var(--app-shadow);
-  padding: 32px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: var(--shadow-3);
+  padding: 34px 32px;
 }
 .auth-brand {
   text-align: center;
-  margin-bottom: 24px;
+  margin-bottom: 26px;
 }
 .logo-mark {
   width: 46px;
   height: 46px;
-  border-radius: 14px;
-  background: linear-gradient(135deg, #4f6df5, #8b5cf6);
-  box-shadow: 0 0 22px var(--glow-primary);
+  border-radius: 13px;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  box-shadow: 0 4px 16px rgba(99, 102, 241, 0.35);
   color: #fff;
   display: inline-flex;
   align-items: center;
   justify-content: center;
 }
 .auth-title {
-  margin: 12px 0 4px;
-  font-size: 22px;
-  letter-spacing: -0.01em;
+  margin: 14px 0 4px;
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 .auth-subtitle {
   margin: 0;
-  color: var(--app-text-secondary);
+  color: var(--ink-3);
   font-size: 13px;
 }
 .submit-btn {
   width: 100%;
-  margin-top: 4px;
+  margin-top: 6px;
 }
 .auth-footer {
   text-align: center;
   margin: 16px 0;
-  font-size: 14px;
+  font-size: 13.5px;
 }
 .link {
-  color: var(--app-primary);
+  color: var(--brand);
   text-decoration: none;
-  font-weight: 500;
+  font-weight: 550;
   margin-left: 6px;
 }
 .demo-hint {
   margin-top: 8px;
+  border-radius: 10px;
 }
 .demo-hint :deep(code) {
-  background: rgba(79, 109, 245, 0.14);
+  background: var(--brand-soft);
   padding: 1px 5px;
   border-radius: 4px;
 }

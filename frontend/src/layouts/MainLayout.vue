@@ -28,7 +28,9 @@ const menuItems = [
 ]
 
 const activeMenu = computed(() =>
-  route.path.startsWith('/projects') ? '/projects' : route.path
+  route.path.startsWith('/projects') || route.path.startsWith('/documents')
+    ? '/projects'
+    : route.path
 )
 
 const breadcrumbs = computed(() => {
@@ -71,28 +73,38 @@ async function handleCommand(command) {
 <template>
   <el-container class="app-shell">
     <!-- desktop sidebar -->
-    <el-aside v-if="!isMobile" width="220px" class="app-aside">
+    <el-aside v-if="!isMobile" width="228px" class="app-aside">
       <div class="app-logo">
         <span class="logo-mark"><el-icon :size="16"><DataBoard /></el-icon></span>
         KanbanFlow
       </div>
       <el-menu :default-active="activeMenu" class="app-menu" router>
         <el-menu-item v-for="item in menuItems" :key="item.path" :index="item.path">
-          <el-icon><component :is="item.icon" /></el-icon>
+          <el-icon :size="16"><component :is="item.icon" /></el-icon>
           <span>{{ item.label }}</span>
         </el-menu-item>
       </el-menu>
+      <div class="aside-footer">
+        <div class="aside-user" @click="router.push({ name: 'profile' })">
+          <el-avatar :size="26" class="aside-avatar">{{ (auth.fullName || '?')[0] }}</el-avatar>
+          <div class="aside-user-meta">
+            <div class="aside-user-name">{{ auth.fullName }}</div>
+            <div class="aside-user-role">Signed in</div>
+          </div>
+        </div>
+        <div class="version-caption">KanbanFlow · v1.0</div>
+      </div>
     </el-aside>
 
     <!-- mobile drawer -->
-    <el-drawer v-model="drawerOpen" direction="ltr" size="240px" :with-header="false">
+    <el-drawer v-model="drawerOpen" direction="ltr" size="248px" :with-header="false">
       <div class="app-logo">
         <span class="logo-mark"><el-icon :size="16"><DataBoard /></el-icon></span>
         KanbanFlow
       </div>
       <el-menu :default-active="activeMenu" class="app-menu" @select="navigate">
         <el-menu-item v-for="item in menuItems" :key="item.path" :index="item.path">
-          <el-icon><component :is="item.icon" /></el-icon>
+          <el-icon :size="16"><component :is="item.icon" /></el-icon>
           <span>{{ item.label }}</span>
         </el-menu-item>
       </el-menu>
@@ -127,9 +139,9 @@ async function handleCommand(command) {
 
         <el-dropdown trigger="click" @command="handleCommand">
           <div class="user-chip">
-            <el-avatar :size="30" class="avatar">{{ (auth.fullName || '?')[0] }}</el-avatar>
+            <el-avatar :size="28" class="avatar">{{ (auth.fullName || '?')[0] }}</el-avatar>
             <span class="user-name">{{ auth.fullName }}</span>
-            <el-icon :size="12"><ArrowDown /></el-icon>
+            <el-icon :size="12" color="var(--ink-4)"><ArrowDown /></el-icon>
           </div>
           <template #dropdown>
             <el-dropdown-menu>
@@ -153,16 +165,60 @@ async function handleCommand(command) {
 
 <style scoped>
 .avatar {
-  background: var(--app-primary);
+  background: var(--brand);
   color: #fff;
-  font-size: 13px;
+  font-size: 12px;
 }
 .user-name {
-  font-size: 14px;
-  font-weight: 500;
-  max-width: 160px;
+  font-size: 13.5px;
+  font-weight: 550;
+  max-width: 150px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+.aside-footer {
+  margin-top: auto;
+  padding: 12px 10px 14px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.aside-user {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+.aside-user:hover {
+  background: var(--surface-2);
+}
+.aside-avatar {
+  background: var(--brand);
+  color: #fff;
+  font-size: 11px;
+  flex-shrink: 0;
+}
+.aside-user-name {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 130px;
+}
+.aside-user-role {
+  font-size: 11px;
+  color: var(--ink-4);
+}
+.version-caption {
+  font-size: 11px;
+  color: var(--ink-4);
+  padding: 0 8px;
 }
 </style>

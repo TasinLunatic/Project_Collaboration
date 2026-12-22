@@ -281,7 +281,7 @@ onMounted(async () => {
 
 <style scoped>
 .page-heading {
-  margin-bottom: 18px;
+  margin-bottom: 20px;
 }
 .profile-grid {
   display: grid;
@@ -299,25 +299,27 @@ onMounted(async () => {
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 8px;
+  gap: 7px;
   position: sticky;
   top: 16px;
+  padding: 26px 20px;
 }
 .big-avatar {
-  background: linear-gradient(135deg, #4f6df5, #8b5cf6);
-  box-shadow: 0 0 24px var(--glow-primary);
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  box-shadow: 0 4px 18px rgba(99, 102, 241, 0.4);
   color: #fff;
   font-size: 30px;
   font-weight: 700;
 }
 .identity-name {
-  margin: 8px 0 0;
+  margin: 10px 0 0;
   font-size: 19px;
-  letter-spacing: -0.01em;
+  font-weight: 650;
+  letter-spacing: -0.016em;
 }
 .identity-bio {
   margin: 4px 0 0;
-  color: var(--app-text-secondary);
+  color: var(--ink-3);
   font-size: 13px;
   line-height: 1.6;
 }
@@ -325,15 +327,19 @@ onMounted(async () => {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  margin-top: 8px;
+  margin-top: 10px;
   font-size: 13px;
-  color: var(--app-text-secondary);
+  color: var(--ink-3);
   width: 100%;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
 }
 .meta-row {
   display: flex;
   align-items: center;
   gap: 8px;
+  justify-content: flex-start;
+  text-align: left;
 }
 .identity-links {
   display: flex;
@@ -345,6 +351,8 @@ onMounted(async () => {
 .card-title {
   margin: 0 0 14px;
   font-size: 15px;
+  font-weight: 650;
+  letter-spacing: -0.012em;
 }
 .form-row {
   display: flex;

@@ -206,16 +206,19 @@ onMounted(load)
   display: flex;
   align-items: center;
   gap: 10px;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
 .doc-title {
   font-size: 17px;
+  font-weight: 650;
+  letter-spacing: -0.012em;
   margin: 0;
   word-break: break-all;
 }
 .description {
-  color: var(--app-text-secondary);
+  color: var(--ink-3);
   margin: 0 0 14px;
+  line-height: 1.6;
 }
 .actions {
   margin-top: 16px;
@@ -224,18 +227,25 @@ onMounted(load)
 }
 .card-title {
   font-size: 15px;
+  font-weight: 650;
+  letter-spacing: -0.012em;
   margin: 0 0 14px;
 }
 .thread {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
   margin-bottom: 16px;
 }
 .comment {
-  border: 1px solid var(--app-border);
+  border: 1px solid var(--line);
   border-radius: 10px;
-  padding: 12px;
+  padding: 12px 14px;
+  background: var(--surface-2);
+  transition: border-color 0.15s ease;
+}
+.comment:hover {
+  border-color: var(--line-strong);
 }
 .comment-head {
   display: flex;
@@ -248,21 +258,21 @@ onMounted(load)
 }
 .comment-date {
   font-size: 12px;
-  color: var(--app-text-secondary);
+  color: var(--ink-4);
 }
 .comment-body {
   margin: 10px 0 0;
   line-height: 1.6;
-  font-size: 14px;
+  font-size: 13.5px;
   white-space: pre-wrap;
 }
 .avatar {
-  background: #ccfbf1;
-  color: #0f766e;
+  background: var(--avatar-bg);
+  color: var(--avatar-text);
   font-size: 12px;
 }
 .reply-box {
-  border-top: 1px solid var(--app-border);
+  border-top: 1px solid var(--line);
   padding-top: 14px;
 }
 .reply-button {

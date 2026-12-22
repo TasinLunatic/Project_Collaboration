@@ -180,10 +180,11 @@ onMounted(load)
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-weight: 500;
+  font-weight: 550;
   cursor: pointer;
+  transition: color 0.15s ease;
 }
 .doc-name:hover {
-  color: var(--app-primary);
+  color: var(--brand);
 }
 </style>

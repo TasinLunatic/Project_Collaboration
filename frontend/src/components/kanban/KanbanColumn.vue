@@ -19,7 +19,7 @@ const emit = defineEmits(['move', 'open-task'])
         <span class="dot"></span>
         <strong>{{ TASK_STATUS_META[status]?.label || status }}</strong>
       </div>
-      <el-tag size="small" round class="mono">{{ tasks.length }}</el-tag>
+      <span class="count mono">{{ tasks.length }}</span>
     </div>
 
     <draggable
@@ -36,6 +36,8 @@ const emit = defineEmits(['move', 'open-task'])
         <TaskCard :task="element" @open="(task) => emit('open-task', task)" />
       </template>
     </draggable>
+
+    <slot name="footer" />
   </div>
 </template>
 
@@ -43,6 +45,17 @@ const emit = defineEmits(['move', 'open-task'])
 .column-title {
   display: flex;
   align-items: center;
-  font-size: 14px;
+  font-size: 13px;
+  letter-spacing: -0.008em;
+}
+.count {
+  font-size: 11.5px;
+  font-weight: 550;
+  color: var(--ink-4);
+  background: var(--surface-2);
+  border-radius: 99px;
+  padding: 1px 8px;
+  min-width: 24px;
+  text-align: center;
 }
 </style>

@@ -176,12 +176,12 @@ onMounted(async () => {
   align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 18px;
+  margin-bottom: 20px;
   flex-wrap: wrap;
 }
 .stat-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(158px, 1fr));
   gap: 12px;
   margin-bottom: 16px;
 }
@@ -194,6 +194,8 @@ onMounted(async () => {
 .card-title {
   margin: 0 0 8px;
   font-size: 15px;
+  font-weight: 650;
+  letter-spacing: -0.012em;
 }
 @media (max-width: 900px) {
   .charts-grid {

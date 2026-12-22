@@ -212,6 +212,9 @@ defineExpose({ reset })
   align-items: center;
   gap: 8px;
   margin-bottom: 12px;
+  padding: 10px 12px;
+  background: var(--surface-2);
+  border-radius: 10px;
 }
 .form-row {
   display: flex;

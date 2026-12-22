@@ -77,9 +77,11 @@ onMounted(load)
       <template v-if="project">
         <!-- header -->
         <div class="detail-heading">
-          <div>
+          <div class="heading-main">
             <div class="title-row">
-              <el-button text :icon="'ArrowLeft'" @click="router.push({ name: 'projects' })">Projects</el-button>
+              <el-button text class="back-btn" :icon="'ArrowLeft'" @click="router.push({ name: 'projects' })">
+                Projects
+              </el-button>
               <h1 class="page-title">{{ project.name }}</h1>
               <ProjectStatusBadge :status="project.status" />
             </div>
@@ -98,12 +100,16 @@ onMounted(load)
         <!-- overview strip -->
         <div class="overview-strip">
           <div class="page-card strip-card">
-            <div class="strip-label text-secondary">Completion</div>
+            <div class="strip-top">
+              <span class="section-label">Completion</span>
+              <span class="mono strip-rate">{{ project.tasks.completionRate }}%</span>
+            </div>
             <el-progress
               :percentage="Math.round(project.tasks.completionRate)"
-              :stroke-width="10"
+              :stroke-width="9"
+              :show-text="false"
             />
-            <div class="strip-counts mono text-secondary">
+            <div class="strip-counts">
               <span>{{ project.tasks.completed }} completed</span>
               <span>{{ project.tasks.total - project.tasks.completed }} pending</span>
               <span v-if="project.tasks.overdue > 0" class="overdue-text">
@@ -112,20 +118,23 @@ onMounted(load)
             </div>
           </div>
           <div class="page-card strip-card">
-            <div class="strip-label text-secondary">Deadline</div>
+            <span class="section-label">Deadline</span>
             <div class="strip-value">{{ formatDate(project.deadline) }}</div>
-            <div class="strip-label text-secondary">Start date</div>
+            <span class="section-label" style="margin-top: 8px">Start date</span>
             <div class="strip-value small">{{ formatDate(project.startDate) }}</div>
           </div>
           <div class="page-card strip-card">
-            <div class="strip-label text-secondary">Team</div>
+            <span class="section-label">Team</span>
             <div class="strip-value">{{ project.members.length }} people</div>
-            <div class="leader-line">
-              <span class="text-secondary">Leader:</span> {{ project.leader?.fullName || '—' }}
+            <div class="team-line">
+              <span>Leader</span>
+              <span class="team-line-value">{{ project.leader?.fullName || '—' }}</span>
             </div>
-            <div class="advisor-line">
-              <span class="text-secondary">Advisors:</span>
-              {{ project.advisors?.map((a) => a.fullName).join(', ') || '—' }}
+            <div class="team-line">
+              <span>Advisors</span>
+              <span class="team-line-value">
+                {{ project.advisors?.map((a) => a.fullName).join(', ') || '—' }}
+              </span>
             </div>
           </div>
         </div>
@@ -186,11 +195,16 @@ onMounted(load)
 .title-row {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   flex-wrap: wrap;
 }
+.back-btn {
+  color: var(--ink-3);
+  font-size: 13px;
+  padding-left: 0;
+}
 .title-row .page-title {
-  margin: 0;
+  font-size: 22px;
 }
 .heading-actions {
   display: flex;
@@ -205,14 +219,23 @@ onMounted(load)
 .strip-card {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 7px;
 }
-.strip-label {
-  font-size: 12px;
+.strip-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.strip-rate {
+  font-weight: 700;
+  font-size: 17px;
+  letter-spacing: -0.02em;
+  color: var(--brand);
 }
 .strip-value {
-  font-size: 18px;
-  font-weight: 600;
+  font-size: 17px;
+  font-weight: 650;
+  letter-spacing: -0.014em;
 }
 .strip-value.small {
   font-size: 14px;
@@ -222,43 +245,69 @@ onMounted(load)
   display: flex;
   gap: 14px;
   font-size: 12px;
+  color: var(--ink-4);
   flex-wrap: wrap;
 }
 .overdue-text {
-  color: #b91c1c;
+  color: var(--danger);
 }
-.leader-line,
-.advisor-line {
+.team-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
   font-size: 13px;
+  color: var(--ink-4);
 }
-.detail-tabs {
-  margin-top: 8px;
+.team-line-value {
+  color: var(--ink-2);
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.detail-tabs :deep(.el-tabs__item) {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink-3);
+}
+.detail-tabs :deep(.el-tabs__item.is-active) {
+  font-weight: 650;
+}
+.detail-tabs :deep(.el-tabs__nav-wrap::after) {
+  background-color: var(--line);
+  height: 1px;
 }
 .tab-title {
   margin: 0 0 10px;
   font-size: 15px;
+  font-weight: 650;
+  letter-spacing: -0.012em;
 }
 .description {
-  color: var(--app-text-secondary);
-  line-height: 1.6;
+  color: var(--ink-3);
+  line-height: 1.65;
   margin: 0 0 18px;
 }
 .member-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 10px;
 }
 .member-chip {
   display: flex;
   align-items: center;
   gap: 10px;
-  border: 1px solid var(--app-border);
+  border: 1px solid var(--line);
   border-radius: 10px;
   padding: 8px 12px;
+  transition: border-color 0.15s ease;
+}
+.member-chip:hover {
+  border-color: var(--line-strong);
 }
 .chip-name {
   font-size: 13px;
-  font-weight: 500;
+  font-weight: 550;
   margin-bottom: 2px;
 }
 .avatar {

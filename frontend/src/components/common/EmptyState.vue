@@ -7,7 +7,9 @@ defineProps({
 
 <template>
   <div class="empty-state">
-    <el-icon :size="40" color="#94a3b8"><Inbox /></el-icon>
+    <div class="empty-icon">
+      <el-icon :size="22"><Inbox /></el-icon>
+    </div>
     <p class="empty-title">{{ title }}</p>
     <p v-if="description" class="empty-description">{{ description }}</p>
     <slot />
@@ -20,19 +22,35 @@ defineProps({
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  padding: 36px 16px;
+  gap: 5px;
+  padding: 40px 16px;
   text-align: center;
 }
+.empty-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--surface-2);
+  color: var(--ink-4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 6px;
+}
 .empty-title {
-  margin: 4px 0 0;
+  margin: 0;
   font-weight: 600;
-  color: var(--app-text);
+  font-size: 14px;
+  color: var(--ink);
 }
 .empty-description {
   margin: 0;
   font-size: 13px;
-  color: var(--app-text-secondary);
+  color: var(--ink-3);
   max-width: 360px;
+  line-height: 1.55;
+}
+.empty-state :deep(.el-button) {
+  margin-top: 8px;
 }
 </style>

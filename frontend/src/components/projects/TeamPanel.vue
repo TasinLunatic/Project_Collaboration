@@ -189,15 +189,17 @@ async function removeMember(member) {
 
 <style scoped>
 .add-member {
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 .section-title {
-  font-weight: 600;
+  font-weight: 650;
+  font-size: 15px;
+  letter-spacing: -0.012em;
   margin-bottom: 12px;
 }
 .add-member-row {
   display: flex;
-  gap: 10px;
+  gap: 8px;
   flex-wrap: wrap;
 }
 .add-search {

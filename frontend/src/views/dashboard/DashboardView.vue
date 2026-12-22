@@ -43,8 +43,11 @@ onMounted(load)
 <template>
   <div>
     <div class="page-heading">
-      <h1 class="page-title">Dashboard</h1>
-      <p class="page-subtitle">Progress across all projects you participate in</p>
+      <div>
+        <h1 class="page-title">Dashboard</h1>
+        <p class="page-subtitle">Progress across all projects you participate in</p>
+      </div>
+      <el-button :icon="'Refresh'" text @click="load">Refresh</el-button>
     </div>
 
     <div v-if="error" class="page-card">
@@ -73,32 +76,46 @@ onMounted(load)
     <template v-else>
       <!-- stat tiles -->
       <div class="stat-grid">
-        <StatCard label="Projects" :value="stats.totalProjects" />
-        <StatCard label="Total tasks" :value="stats.totalTasks" />
-        <StatCard label="Completed" :value="stats.completedTasks" color="#0aac23" />
-        <StatCard label="In progress" :value="stats.inProgressTasks" color="#b45309" />
-        <StatCard label="To do" :value="stats.todoTasks" color="#475569" />
-        <StatCard label="Overdue" :value="stats.overdueTasks" color="#b91c1c" />
+        <StatCard label="Projects" :value="stats.totalProjects" icon="Folder" />
+        <StatCard label="Total tasks" :value="stats.totalTasks" icon="List" />
+        <StatCard label="Completed" :value="stats.completedTasks" color="#16a34a" icon="CircleCheck" />
+        <StatCard label="In progress" :value="stats.inProgressTasks" color="#d97706" icon="Loading" />
+        <StatCard label="To do" :value="stats.todoTasks" color="#71717a" icon="Tickets" />
+        <StatCard label="Overdue" :value="stats.overdueTasks" color="#dc2626" icon="Clock" />
       </div>
 
-      <!-- completion rate -->
-      <div class="page-card rate-card">
-        <div class="rate-heading">
-          <span>Overall completion</span>
-          <span class="mono rate-value">{{ stats.completionRate }}%</span>
-        </div>
-        <el-progress :percentage="Math.round(stats.completionRate)" :stroke-width="10" />
-      </div>
+      <div class="dashboard-grid">
+        <!-- left: completion + distribution -->
+        <div class="left-column">
+          <div class="page-card rate-card">
+            <div class="rate-heading">
+              <div>
+                <div class="rate-title">Overall completion</div>
+                <div class="rate-caption">
+                  {{ stats.completedTasks }} of {{ stats.totalTasks }} tasks done
+                </div>
+              </div>
+              <span class="mono rate-value">{{ stats.completionRate }}%</span>
+            </div>
+            <el-progress :percentage="Math.round(stats.completionRate)" :stroke-width="8" :show-text="false" />
+          </div>
 
-      <div class="chart-grid">
-        <div class="page-card">
-          <h3 class="card-title">Task status across my projects</h3>
-          <TaskStatusDoughnut v-if="hasChartData" :distribution="stats.statusDistribution" />
-          <EmptyState v-else title="No tasks yet" description="Create tasks to see the distribution." />
+          <div class="page-card">
+            <div class="card-heading">
+              <span class="section-label">Distribution</span>
+              <span class="card-title">Task status</span>
+            </div>
+            <TaskStatusDoughnut v-if="hasChartData" :distribution="stats.statusDistribution" />
+            <EmptyState v-else title="No tasks yet" description="Create tasks to see the distribution." />
+          </div>
         </div>
 
+        <!-- right: project progress -->
         <div class="page-card">
-          <h3 class="card-title">Project progress</h3>
+          <div class="card-heading">
+            <span class="section-label">Portfolio</span>
+            <span class="card-title">Project progress</span>
+          </div>
           <div v-if="stats.projects.length" class="project-list">
             <div
               v-for="p in stats.projects"
@@ -108,12 +125,19 @@ onMounted(load)
             >
               <div class="project-row-top">
                 <span class="project-name">{{ p.projectName }}</span>
-                <span class="mono text-secondary">{{ p.tasks.completionRate }}%</span>
+                <span class="mono project-rate">{{ p.tasks.completionRate }}%</span>
               </div>
-              <el-progress :percentage="Math.round(p.tasks.completionRate)" :stroke-width="7" :show-text="false" />
-              <div class="project-row-bottom text-secondary mono">
+              <el-progress
+                :percentage="Math.round(p.tasks.completionRate)"
+                :stroke-width="6"
+                :show-text="false"
+              />
+              <div class="project-row-bottom">
                 <span>{{ p.tasks.completed }}/{{ p.tasks.total }} completed</span>
-                <span v-if="p.tasks.overdue > 0" class="overdue-text">{{ p.tasks.overdue }} overdue</span>
+                <span v-if="p.tasks.overdue > 0" class="overdue-text">
+                  <el-icon :size="11"><Clock /></el-icon>
+                  {{ p.tasks.overdue }} overdue
+                </span>
               </div>
             </div>
           </div>
@@ -126,66 +150,103 @@ onMounted(load)
 
 <style scoped>
 .page-heading {
-  margin-bottom: 18px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
 }
 .stat-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(158px, 1fr));
   gap: 12px;
   margin-bottom: 16px;
 }
-.rate-card {
-  margin-bottom: 16px;
-}
-.rate-heading {
-  display: flex;
-  justify-content: space-between;
-  font-size: 14px;
-  font-weight: 500;
-  margin-bottom: 8px;
-}
-.rate-value {
-  font-weight: 700;
-  color: var(--app-primary);
-}
-.chart-grid {
+.dashboard-grid {
   display: grid;
   grid-template-columns: 5fr 7fr;
   gap: 16px;
+  align-items: start;
+}
+.left-column {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.card-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-bottom: 10px;
 }
 .card-title {
-  margin: 0 0 8px;
   font-size: 15px;
+  font-weight: 650;
+  letter-spacing: -0.014em;
+}
+.rate-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.rate-title {
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: -0.014em;
+}
+.rate-caption {
+  font-size: 12.5px;
+  color: var(--ink-3);
+  margin-top: 2px;
+}
+.rate-value {
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: -0.02em;
+  color: var(--brand);
 }
 .project-list {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 4px;
 }
 .project-row {
   cursor: pointer;
-  padding: 6px 8px;
-  border-radius: 8px;
+  padding: 10px 10px;
+  border-radius: 10px;
+  transition: background-color 0.15s ease;
 }
 .project-row:hover {
-  background: var(--app-hover);
+  background: var(--surface-2);
 }
 .project-row-top,
 .project-row-bottom {
   display: flex;
   justify-content: space-between;
   font-size: 13px;
-  margin: 3px 0;
+  margin: 4px 0;
+}
+.project-row-bottom {
+  font-size: 12px;
+  color: var(--ink-4);
 }
 .project-name {
-  font-weight: 500;
+  font-weight: 550;
+}
+.project-rate {
+  font-weight: 600;
+  color: var(--ink-2);
 }
 .overdue-text {
-  color: #b91c1c;
+  color: var(--danger);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
 }
 
 @media (max-width: 900px) {
-  .chart-grid {
+  .dashboard-grid {
     grid-template-columns: 1fr;
   }
 }

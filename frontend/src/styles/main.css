@@ -1,75 +1,145 @@
 /* ============================================================
-   Design system — "Neo" theme (Change Request 1)
-   Light & dark mode via CSS custom properties + html.dark.
-   Futuristic touches: glass surfaces, gradient accents, soft
-   glows — kept restrained so the UI stays professional.
+   Design system v2 — "Premium SaaS" (inspired by Linear, Notion, ClickUp)
+   ============================================================
+   Principles:
+   - hairline borders + layered soft shadows, never heavy outlines
+   - 4px spacing grid, consistent radii (12 cards / 8 controls)
+   - refined neutral palette (zinc) + indigo brand
+   - 150-200ms transitions on all interactive surfaces
+   - light & dark mode via tokens + html.dark
    ============================================================ */
 
-/* ---------- light mode tokens ---------- */
 :root {
-  --app-bg: #f6f8fc;
-  --app-surface: #ffffff;
-  --app-text: #1e293b;
-  --app-text-secondary: #64748b;
-  --app-border: #e2e8f0;
-  --app-primary: #2563eb;
-  --app-hover: #f1f5f9;
-  --app-radius: 14px;
-  --app-shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 6px 20px rgba(15, 23, 42, 0.07);
-  --glow-primary: rgba(79, 109, 245, 0.35);
-  --kanban-column-bg: #eef1f6;
-  --avatar-bg: #dbe7fc;
-  --avatar-text: #1d4fd6;
-  --chart-ink: #1e293b;
-  --chart-ink-secondary: #64748b;
-  --chart-grid: #e7e7e7;
-  --chart-axis: #c2c2c2;
+  /* surfaces & ink */
+  --bg: #f9fafb;
+  --surface: #ffffff;
+  --surface-2: #f4f5f7;
+  --surface-3: #eceef1;
+  --ink: #18181b;
+  --ink-2: #3f3f46;
+  --ink-3: #71717a;
+  --ink-4: #9ca3af;
+  --line: #ecedf1;
+  --line-strong: #e4e4e7;
+
+  /* brand (indigo) */
+  --brand: #4f46e5;
+  --brand-strong: #4338ca;
+  --brand-soft: #eef2ff;
+  --brand-faint: #f6f7ff;
+
+  /* status (semantic, always shipped with a label) */
+  --ok: #16a34a;
+  --ok-soft: #dcfce7;
+  --warn: #d97706;
+  --warn-soft: #fef3c7;
+  --danger: #dc2626;
+  --danger-soft: #fee2e2;
+  --info: #2563eb;
+  --info-soft: #dbeafe;
+
+  /* geometry & depth */
+  --radius-card: 12px;
+  --radius-control: 8px;
+  --radius-pill: 999px;
+  --shadow-1: 0 1px 2px rgba(16, 24, 40, 0.04);
+  --shadow-2: 0 1px 3px rgba(16, 24, 40, 0.05), 0 10px 28px -8px rgba(16, 24, 40, 0.09);
+  --shadow-3: 0 2px 6px rgba(16, 24, 40, 0.06), 0 20px 44px -12px rgba(16, 24, 40, 0.16);
+  --ring: 0 0 0 3px rgba(79, 70, 229, 0.18);
+
+  /* kanban */
+  --kanban-column-bg: #f1f2f5;
+  --avatar-bg: #e0e7ff;
+  --avatar-text: #4338ca;
+
+  /* charts */
+  --chart-ink: #18181b;
+  --chart-ink-secondary: #71717a;
+  --chart-grid: #ecedf1;
+  --chart-axis: #d4d4d8;
   --chart-segment-gap: #ffffff;
-  --glass: color-mix(in srgb, var(--app-surface) 86%, transparent);
 
-  /* Element Plus primary palette (indigo-blue) */
-  --el-color-primary: #2563eb;
-  --el-color-primary-light-3: #6194f2;
-  --el-color-primary-light-5: #8ab0f5;
-  --el-color-primary-light-7: #b3ccf8;
-  --el-color-primary-light-8: #c8dafb;
-  --el-color-primary-light-9: #dbe7fc;
-  --el-color-primary-dark-2: #1d4fd6;
+  --glass: rgba(255, 255, 255, 0.82);
 
-  --el-border-radius-base: 10px;
-  --el-font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Element Plus mapping */
+  --el-color-primary: #4f46e5;
+  --el-color-primary-light-3: #818cf8;
+  --el-color-primary-light-5: #a5b4fc;
+  --el-color-primary-light-7: #c7d2fe;
+  --el-color-primary-light-8: #dbe2fe;
+  --el-color-primary-light-9: #eef2ff;
+  --el-color-primary-dark-2: #4338ca;
+  --el-border-radius-base: 8px;
+  --el-border-radius-small: 6px;
+  --el-text-color-primary: #18181b;
+  --el-text-color-regular: #3f3f46;
+  --el-text-color-secondary: #71717a;
+  --el-text-color-placeholder: #9ca3af;
+  --el-border-color: #e4e4e7;
+  --el-border-color-light: #ecedf1;
+  --el-border-color-lighter: #f0f1f4;
+  --el-border-color-extra-light: #f4f5f7;
+  --el-fill-color-blank: #ffffff;
+  --el-fill-color-light: #f4f5f7;
+  --el-bg-color: #ffffff;
+  --el-bg-color-page: #f9fafb;
+  --el-bg-color-overlay: #ffffff;
+  --el-box-shadow-light: 0 1px 3px rgba(16, 24, 40, 0.06), 0 12px 32px -8px rgba(16, 24, 40, 0.12);
+  --el-font-family: -apple-system, "SF Pro Text", "Segoe UI Variable", "Segoe UI",
+    Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
-/* ---------- dark mode tokens (selected, not an automatic flip) ---------- */
+/* ---------- dark mode (selected, not an automatic flip) ---------- */
 html.dark {
   color-scheme: dark;
 
-  --app-bg: #0b1020;
-  --app-surface: #151c30;
-  --app-text: #e5e9f5;
-  --app-text-secondary: #8b93ab;
-  --app-border: #26304a;
-  --app-primary: #4f7df9;
-  --app-hover: rgba(148, 163, 184, 0.08);
-  --app-shadow: 0 2px 6px rgba(0, 0, 0, 0.35), 0 12px 32px rgba(0, 0, 0, 0.4);
-  --glow-primary: rgba(79, 125, 249, 0.4);
-  --kanban-column-bg: #101729;
+  --bg: #0e0e11;
+  --surface: #17171b;
+  --surface-2: #1f1f25;
+  --surface-3: #26262e;
+  --ink: #f4f4f6;
+  --ink-2: #d4d4dc;
+  --ink-3: #a1a1ab;
+  --ink-4: #6b6b76;
+  --line: #26262e;
+  --line-strong: #2f2f38;
+
+  --brand: #6366f1;
+  --brand-strong: #818cf8;
+  --brand-soft: rgba(99, 102, 241, 0.16);
+  --brand-faint: rgba(99, 102, 241, 0.08);
+
+  --ok-soft: rgba(22, 163, 74, 0.18);
+  --warn-soft: rgba(217, 119, 6, 0.2);
+  --danger-soft: rgba(220, 38, 38, 0.2);
+  --info-soft: rgba(37, 99, 235, 0.2);
+
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-2: 0 1px 3px rgba(0, 0, 0, 0.45), 0 10px 28px -8px rgba(0, 0, 0, 0.5);
+  --shadow-3: 0 2px 6px rgba(0, 0, 0, 0.5), 0 20px 44px -12px rgba(0, 0, 0, 0.6);
+  --ring: 0 0 0 3px rgba(99, 102, 241, 0.3);
+
+  --kanban-column-bg: #141419;
   --avatar-bg: rgba(99, 102, 241, 0.28);
   --avatar-text: #a5b4fc;
-  --chart-ink: #e5e9f5;
-  --chart-ink-secondary: #8b93ab;
-  --chart-grid: #26304a;
-  --chart-axis: #3b4666;
-  --chart-segment-gap: #151c30;
-  --glass: color-mix(in srgb, var(--app-surface) 82%, transparent);
 
-  --el-color-primary: #4f7df9;
-  --el-color-primary-light-3: #6e95fa;
-  --el-color-primary-light-5: #8dacfb;
-  --el-color-primary-light-7: #adc3fc;
-  --el-color-primary-light-8: #c1d1fd;
-  --el-color-primary-light-9: #d6e0fd;
-  --el-color-primary-dark-2: #3f6bd9;
+  --chart-ink: #f4f4f6;
+  --chart-ink-secondary: #a1a1ab;
+  --chart-grid: #26262e;
+  --chart-axis: #3f3f46;
+  --chart-segment-gap: #17171b;
+
+  --glass: rgba(23, 23, 27, 0.82);
+
+  --el-color-primary: #6366f1;
+  --el-color-primary-light-3: #818cf8;
+  --el-color-primary-light-5: #8f9bfa;
+  --el-color-primary-light-7: #a5b4fc;
+  --el-color-primary-light-8: #b8c3fd;
+  --el-color-primary-light-9: #cbd4fd;
+  --el-color-primary-dark-2: #4f46e5;
+  --el-bg-color-page: #0e0e11;
+  --el-box-shadow-light: 0 1px 3px rgba(0, 0, 0, 0.5), 0 12px 32px -8px rgba(0, 0, 0, 0.6);
 }
 
 /* ---------- base ---------- */
@@ -85,83 +155,109 @@ body,
 }
 
 body {
-  background: var(--app-bg);
-  color: var(--app-text);
+  background: var(--bg);
+  color: var(--ink);
   font-family: var(--el-font-family);
+  font-size: 14px;
+  letter-spacing: -0.006em;
   -webkit-font-smoothing: antialiased;
-  transition: background-color 0.25s ease, color 0.25s ease;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-/* slim futuristic scrollbars */
+/* slim scrollbars */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 9px;
+  height: 9px;
 }
 ::-webkit-scrollbar-track {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--app-border);
+  background: var(--surface-3);
   border-radius: 99px;
+  border: 2px solid var(--bg);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--app-text-secondary);
+  background: var(--ink-4);
 }
 
 /* ---------- shared primitives ---------- */
 .page-card {
-  background: var(--app-surface);
-  border: 1px solid var(--app-border);
-  border-radius: var(--app-radius);
-  box-shadow: var(--app-shadow);
-  padding: 20px;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.25s ease;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-1);
+  padding: 20px 22px;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.2s ease;
 }
 
 .page-title {
   font-size: 20px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
+  font-weight: 650;
+  letter-spacing: -0.018em;
   margin: 0;
+  color: var(--ink);
 }
 
 .page-subtitle {
-  color: var(--app-text-secondary);
+  color: var(--ink-3);
   font-size: 13px;
-  margin-top: 4px;
+  margin-top: 3px;
+}
+
+.section-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-4);
 }
 
 .text-secondary {
-  color: var(--app-text-secondary);
+  color: var(--ink-3);
 }
 
 .mono {
   font-variant-numeric: tabular-nums;
 }
 
-/* gradient glow on primary buttons */
+/* primary buttons: flat brand + soft shadow (Linear-style, no gradients) */
 .el-button--primary {
-  background: linear-gradient(135deg, #4f6df5, #7c5cf6) !important;
-  border: none !important;
-  box-shadow: 0 4px 16px var(--glow-primary);
+  --el-button-bg-color: var(--brand);
+  --el-button-border-color: var(--brand);
+  --el-button-hover-bg-color: var(--brand-strong);
+  --el-button-hover-border-color: var(--brand-strong);
+  --el-button-active-bg-color: var(--brand-strong);
+  box-shadow: 0 1px 2px rgba(79, 70, 229, 0.3);
 }
-.el-button--primary:hover {
-  box-shadow: 0 6px 22px var(--glow-primary);
+.el-button--primary.is-plain {
+  --el-button-bg-color: var(--brand-soft);
+  --el-button-border-color: transparent;
+  --el-button-text-color: var(--brand);
+  --el-button-hover-bg-color: var(--brand-faint);
+  --el-button-hover-text-color: var(--brand-strong);
+  box-shadow: none;
 }
 
-/* stat cards get a hover lift */
-.stat-card:hover {
-  transform: translateY(-2px);
-  border-color: color-mix(in srgb, var(--app-primary) 40%, var(--app-border));
+.el-button {
+  font-weight: 500;
+  transition: all 0.15s ease;
+}
+
+/* soft focus rings */
+.el-button:focus-visible,
+.el-input__wrapper.is-focus,
+.el-textarea__inner:focus {
+  box-shadow: var(--ring) !important;
 }
 
 /* ---------- badges (status colors always ship WITH a text label) ---------- */
 .badge {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 5px;
   padding: 1px 8px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   font-size: 12px;
   font-weight: 500;
   line-height: 18px;
@@ -169,41 +265,103 @@ body {
 }
 
 .overdue-badge {
-  background: #fee2e2;
-  color: #b91c1c;
+  background: var(--danger-soft);
+  color: var(--danger);
 }
 
-html.dark .overdue-badge {
-  background: rgba(220, 60, 61, 0.2);
-  color: #f5a3a4;
+/* ---------- tables (Notion-style hairlines) ---------- */
+.el-table {
+  --el-table-border-color: var(--line);
+  --el-table-header-bg-color: transparent;
+  --el-table-header-text-color: var(--ink-3);
+  --el-table-row-hover-bg-color: var(--surface-2);
+  --el-table-bg-color: var(--surface);
+  --el-table-tr-bg-color: var(--surface);
+  --el-table-text-color: var(--ink);
+  font-size: 13.5px;
+}
+.el-table th.el-table__cell {
+  font-size: 12px;
+  font-weight: 550;
+  letter-spacing: 0.02em;
+}
+.el-table .el-table__cell {
+  padding: 10px 0;
+}
+
+/* ---------- dialogs ---------- */
+.el-dialog {
+  --el-dialog-bg-color: var(--surface);
+  border-radius: 14px;
+  box-shadow: var(--shadow-3);
+}
+.el-dialog__title {
+  font-weight: 650;
+  letter-spacing: -0.014em;
+}
+
+.el-message-box {
+  border-radius: 14px;
+}
+
+/* dropdowns / popovers */
+.el-popper.is-light {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: var(--shadow-3);
+}
+
+/* ---------- menu (sidebar items) ---------- */
+.app-menu.el-menu {
+  background: transparent;
+  border-right: none;
+  padding: 6px;
+}
+.app-menu .el-menu-item {
+  height: 36px;
+  line-height: 36px;
+  border-radius: 8px;
+  margin: 1px 0;
+  color: var(--ink-2);
+  font-weight: 500;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.app-menu .el-menu-item:hover {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+.app-menu .el-menu-item.is-active {
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-weight: 600;
 }
 
 /* ---------- kanban board ---------- */
 .kanban-board {
   display: flex;
-  gap: 16px;
+  gap: 14px;
   overflow-x: auto;
-  padding-bottom: 8px;
+  padding-bottom: 10px;
   align-items: flex-start;
 }
 
 .kanban-column {
   background: var(--kanban-column-bg);
-  border-radius: 16px;
-  min-width: 280px;
-  width: 280px;
-  max-height: calc(100vh - 280px);
+  border-radius: 12px;
+  min-width: 276px;
+  width: 276px;
+  max-height: calc(100vh - 272px);
   display: flex;
   flex-direction: column;
-  padding: 12px;
-  transition: background-color 0.25s ease;
+  padding: 10px;
+  transition: background-color 0.2s ease;
 }
 
 .kanban-column-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 4px 10px;
+  padding: 2px 6px 10px;
 }
 
 .kanban-column-body {
@@ -211,18 +369,17 @@ html.dark .overdue-badge {
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
   padding: 2px;
-  min-height: 60px;
+  min-height: 56px;
 }
 
 .kanban-column .dot {
-  width: 9px;
-  height: 9px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   display: inline-block;
   margin-right: 8px;
-  box-shadow: 0 0 8px currentColor;
 }
 
 .column-todo .dot {
@@ -230,38 +387,40 @@ html.dark .overdue-badge {
 }
 
 .column-in_progress .dot {
-  background: #fbb315;
+  background: #f59e0b;
 }
 
 .column-completed .dot {
-  background: #0aac23;
+  background: #16a34a;
 }
 
 .task-ghost {
-  opacity: 0.5;
-  border: 1px dashed var(--app-primary);
-  border-radius: 12px;
+  opacity: 0.45;
+  border: 1px dashed var(--brand);
+  border-radius: 10px;
 }
 
 .task-card {
-  background: var(--app-surface);
-  border: 1px solid var(--app-border);
-  border-radius: 12px;
-  padding: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 11px 12px;
   cursor: pointer;
-  transition: box-shadow 0.15s ease, transform 0.15s ease, border-color 0.15s ease,
-    background-color 0.25s ease;
+  box-shadow: var(--shadow-1);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease,
+    background-color 0.2s ease;
 }
 
 .task-card:hover {
-  box-shadow: 0 6px 18px var(--glow-primary);
-  border-color: color-mix(in srgb, var(--app-primary) 45%, var(--app-border));
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow-2);
   transform: translateY(-1px);
 }
 
 .task-card .task-title {
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 600;
+  letter-spacing: -0.008em;
   margin: 0 0 8px;
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -275,7 +434,7 @@ html.dark .overdue-badge {
   justify-content: space-between;
   gap: 8px;
   font-size: 12px;
-  color: var(--app-text-secondary);
+  color: var(--ink-3);
   margin-top: 6px;
 }
 
@@ -285,57 +444,53 @@ html.dark .overdue-badge {
 }
 
 .app-aside {
-  background: var(--glass);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-right: 1px solid var(--app-border);
+  background: var(--surface);
+  border-right: 1px solid var(--line);
   display: flex;
   flex-direction: column;
+  padding-top: 10px;
 }
 
 .app-logo {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 18px 20px;
+  padding: 8px 16px 16px;
   font-weight: 700;
-  font-size: 16px;
-  letter-spacing: -0.01em;
-  color: var(--app-text);
+  font-size: 15px;
+  letter-spacing: -0.02em;
+  color: var(--ink);
 }
 
 .app-logo .logo-mark {
-  width: 32px;
-  height: 32px;
-  border-radius: 10px;
-  background: linear-gradient(135deg, #4f6df5, #8b5cf6);
-  box-shadow: 0 0 18px var(--glow-primary);
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  box-shadow: 0 2px 10px rgba(99, 102, 241, 0.35);
   color: #fff;
   display: inline-flex;
   align-items: center;
   justify-content: center;
 }
 
-.app-menu {
-  border-right: none;
-  flex: 1;
-  background: transparent;
-}
-
 .app-header {
   background: var(--glass);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--app-border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
   display: flex;
   align-items: center;
-  gap: 16px;
-  padding: 0 24px;
-  height: 56px;
+  gap: 14px;
+  padding: 0 22px;
+  height: 54px;
 }
 
 .app-main {
-  padding: 20px 24px;
+  padding: 22px 26px;
+  max-width: 1440px;
+  margin: 0 auto;
+  width: 100%;
 }
 
 .header-spacer {
@@ -348,28 +503,40 @@ html.dark .overdue-badge {
   gap: 8px;
   cursor: pointer;
   padding: 4px 8px;
-  border-radius: 10px;
+  border-radius: 8px;
   transition: background-color 0.15s ease;
 }
 
 .user-chip:hover {
-  background: var(--app-hover);
+  background: var(--surface-2);
+}
+
+/* breadcrumbs */
+.el-breadcrumb__inner,
+.el-breadcrumb__inner a {
+  color: var(--ink-3);
+  font-weight: 450;
+  font-size: 13px;
+}
+.el-breadcrumb__item:last-child .el-breadcrumb__inner {
+  color: var(--ink);
+  font-weight: 550;
 }
 
 /* ---------- responsive ---------- */
 @media (max-width: 900px) {
   .app-main {
-    padding: 14px;
+    padding: 16px;
   }
 
   .kanban-column {
-    min-width: 240px;
-    width: 240px;
+    min-width: 244px;
+    width: 244px;
   }
 }
 
 @media (max-width: 600px) {
   .page-card {
-    padding: 14px;
+    padding: 16px;
   }
 }

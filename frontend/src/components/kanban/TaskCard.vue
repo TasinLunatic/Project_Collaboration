@@ -1,6 +1,6 @@
 <script setup>
-import PriorityBadge from '@/components/common/PriorityBadge.vue'
 import OverdueBadge from '@/components/common/OverdueBadge.vue'
+import { PRIORITY_META } from '@/utils/constants'
 import { formatDate } from '@/utils/dates'
 
 const props = defineProps({
@@ -8,22 +8,29 @@ const props = defineProps({
 })
 
 const emit = defineEmits(['open'])
+
+function priorityMeta() {
+  return PRIORITY_META[props.task.priority] || PRIORITY_META.MEDIUM
+}
 </script>
 
 <template>
   <div class="task-card" @click="emit('open', task)">
-    <div class="task-row">
+    <div class="task-title-row">
       <p class="task-title">{{ task.title }}</p>
-      <PriorityBadge :priority="task.priority" />
     </div>
     <div class="task-meta">
+      <span class="priority" :style="{ color: priorityMeta().color }">
+        <span class="priority-dot" :style="{ background: priorityMeta().color }"></span>
+        {{ priorityMeta().label }}
+      </span>
       <span class="assignee">
-        <el-avatar :size="20" class="avatar">{{ (task.assignedTo?.fullName || '?')[0] }}</el-avatar>
+        <el-avatar :size="18" class="avatar">{{ (task.assignedTo?.fullName || '?')[0] }}</el-avatar>
         {{ task.assignedTo ? task.assignedTo.fullName : 'Unassigned' }}
       </span>
     </div>
     <div class="task-meta">
-      <span>
+      <span class="due">
         <el-icon :size="12"><Calendar /></el-icon>
         {{ formatDate(task.dueDate) }}
       </span>
@@ -33,24 +40,40 @@ const emit = defineEmits(['open'])
 </template>
 
 <style scoped>
-.task-row {
+.task-title-row {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 8px;
 }
+.priority {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 550;
+}
+.priority-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
 .assignee {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .avatar {
-  font-size: 11px;
+  font-size: 9px;
   background: var(--avatar-bg);
   color: var(--avatar-text);
   flex-shrink: 0;
 }
-.task-meta span {
+.due {
   display: inline-flex;
   align-items: center;
   gap: 4px;

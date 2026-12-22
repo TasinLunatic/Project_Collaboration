@@ -82,21 +82,21 @@ export const MAX_UPLOAD_SIZE_BYTES = 10 * 1024 * 1024
  */
 export const CHART_THEME = {
   light: {
-    ink: '#1e293b',
-    inkSecondary: '#64748b',
-    grid: '#e7e7e7',
-    axis: '#c2c2c2',
+    ink: '#18181b',
+    inkSecondary: '#71717a',
+    grid: '#ecedf1',
+    axis: '#d4d4d8',
     segmentGap: '#ffffff',
     tooltipBg: '#ffffff',
-    tooltipBorder: '#e2e8f0'
+    tooltipBorder: '#e4e4e7'
   },
   dark: {
-    ink: '#e5e9f5',
-    inkSecondary: '#8b93ab',
-    grid: '#26304a',
-    axis: '#3b4666',
-    segmentGap: '#151c30',
-    tooltipBg: '#1a2237',
-    tooltipBorder: '#2c3652'
+    ink: '#f4f4f6',
+    inkSecondary: '#a1a1ab',
+    grid: '#26262e',
+    axis: '#3f3f46',
+    segmentGap: '#17171b',
+    tooltipBg: '#1f1f25',
+    tooltipBorder: '#2f2f38'
   }
 }

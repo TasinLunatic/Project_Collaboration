@@ -201,7 +201,14 @@ defineExpose({ reload: load })
         :can-move="canMove"
         @move="onMove"
         @open-task="openTask"
-      />
+      >
+        <template #footer>
+          <button v-if="isLeader()" class="column-new" @click="openCreate">
+            <el-icon :size="12"><Plus /></el-icon>
+            New
+          </button>
+        </template>
+      </KanbanColumn>
       <div v-if="!loading && tasks.length === 0" class="board-empty">
         <EmptyState
           title="No tasks match"
@@ -229,14 +236,14 @@ defineExpose({ reload: load })
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 8px;
   margin-bottom: 16px;
 }
 .toolbar-search {
-  width: 220px;
+  width: 230px;
 }
 .toolbar-select {
-  width: 150px;
+  width: 148px;
 }
 .toolbar-spacer {
   flex: 1;
@@ -244,8 +251,28 @@ defineExpose({ reload: load })
 .board-empty {
   flex: 1;
   min-width: 240px;
-  background: var(--app-surface);
-  border: 1px dashed var(--app-border);
+  background: var(--surface);
+  border: 1px dashed var(--line-strong);
   border-radius: 12px;
+}
+.column-new {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 2px 4px 4px;
+  padding: 6px 8px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink-3);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.column-new:hover {
+  background: var(--surface-2);
+  color: var(--ink);
 }
 </style>
