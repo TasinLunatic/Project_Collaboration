@@ -136,9 +136,9 @@ onMounted(() => {
         <div class="form-row">
           <el-form-item label="Status" class="form-half">
             <el-select v-model="form.status" style="width: 100%">
-              <el-option label="Active" value="ACTIVE" />
+              <el-option label="Started" value="ACTIVE" />
               <el-option label="Completed" value="COMPLETED" />
-              <el-option label="Archived" value="ARCHIVED" />
+              <el-option label="On Hold" value="ARCHIVED" />
             </el-select>
           </el-form-item>
           <el-form-item label="Category (optional)" class="form-half">

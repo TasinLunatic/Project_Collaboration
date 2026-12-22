@@ -27,10 +27,14 @@ export const PRIORITY_META = {
   URGENT: { label: 'Urgent', color: '#b91c1c', bg: '#fee2e2' }
 }
 
+/**
+ * Display labels use the product vocabulary ("Started" / "On Hold") while the
+ * backend enum values stay ACTIVE / ARCHIVED — presentation-only relabel.
+ */
 export const PROJECT_STATUS_META = {
-  ACTIVE: { label: 'Active', color: '#047857', bg: '#d1fae5' },
-  COMPLETED: { label: 'Completed', color: '#1d4fd6', bg: '#dbe7fc' },
-  ARCHIVED: { label: 'Archived', color: '#475569', bg: '#f1f5f9' }
+  ACTIVE: { label: 'Started', color: '#16a34a', bg: '#dcfce7' },
+  COMPLETED: { label: 'Completed', color: '#4f46e5', bg: '#eef2ff' },
+  ARCHIVED: { label: 'On Hold', color: '#71717a', bg: '#f4f5f7' }
 }
 
 export const ROLE_META = {
