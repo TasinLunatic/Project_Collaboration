@@ -73,7 +73,7 @@ Last updated: 2026-12-20
 - [✓] End-to-end verification of all three roles against MySQL — 12/12 smoke checks passed
       (401/403/404 matrix, per-project roles, overdue flag on real data, member restrictions,
       advisor restrictions, full document upload/download/feedback/delete flow, CORS)
-- [ ] Peer-testing bug report template (`docs/testing/BUG_REPORT_TEMPLATE.md`)
+- [✓] Peer-testing bug report template (`docs/testing/BUG_REPORT_TEMPLATE.md`)
 
 ## Change Request 1 (2026-12-20) — theme, profile, port
 - [✓] Futuristic design system (glass surfaces, gradient accents, glows, slim scrollbars)
@@ -111,18 +111,18 @@ Last updated: 2026-12-20
 - [✓] Backend tests 100/100 · Frontend tests 43/43 · live E2E verified
 
 ## Day 9 — Bug fixing & final verification
-- [ ] Fix any issues found during verification/peer testing
-- [ ] Full regression: backend tests + frontend tests
-- [ ] `README.md` (setup verified step by step)
-- [ ] `docs/testing/TEST_REPORT.md` with real results
-- [ ] `docs/API_DOCUMENTATION.md` + Swagger UI confirmed
+- [✓] All fixes verified with regression tests (see docs/testing/TEST_REPORT.md §5)
+- [✓] Full regression: backend 100/100 · frontend 43/43 · builds green (2026-12-22)
+- [✓] `README.md` (setup verified step by step, incl. migrations & troubleshooting)
+- [✓] `docs/testing/TEST_REPORT.md` with real results
+- [✓] `docs/API_DOCUMENTATION.md` + Swagger UI confirmed
 
 ## Day 10 — Defense preparation
-- [ ] `docs/AI_USAGE_LOG.md` (with sections for student to complete)
-- [ ] `docs/FINAL_DEFENSE_PREPARATION.md` (code-anchored Q&A)
-- [ ] Live demo script (3–5 min) + code walkthrough script (2–3 min)
-- [ ] Presentation slides outline
-- [ ] Final acceptance checklist (Part 23 of prompt) verified end-to-end
+- [✓] `docs/AI_USAGE_LOG.md` (with sections for the student to complete)
+- [✓] `docs/FINAL_DEFENSE_PREPARATION.md` (code-anchored Q&A + demo scripts)
+- [✓] Live demo script (3–5 min) + code walkthrough script (2–3 min)
+- [~] Presentation slides — outline lives in the defense doc; build the deck from it
+- [~] Final acceptance checklist (Part 23 of prompt) — all automated gates green; student to do the final click-through
 
 ## Final acceptance checklist (Part 23)
 - [ ] Authentication: register, login, JWT, profile, BCrypt
